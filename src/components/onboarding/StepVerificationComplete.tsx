@@ -13,7 +13,7 @@ export function StepVerificationComplete({ onNext }: Props) {
         <IDProgressTracker currentStep={3} />
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center gap-6">
+      <div className="flex-1 flex flex-col items-center justify-center gap-4">
         <div className="w-24 h-24 rounded-full bg-brand-light flex items-center justify-center">
           <ShieldCheck className="w-12 h-12 text-brand" />
         </div>
@@ -25,7 +25,7 @@ export function StepVerificationComplete({ onNext }: Props) {
         </div>
       </div>
 
-      <Button variant="brand" size="xl" className="w-full" onClick={onNext}>
+      <Button variant="brand" size="xl" className="w-full mt-6" onClick={onNext}>
         Continue
       </Button>
     </div>
