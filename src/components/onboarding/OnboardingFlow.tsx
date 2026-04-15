@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { BrandPanel } from "./BrandPanel";
 import { StepWelcome } from "./StepWelcome";
 import { StepPermissions } from "./StepPermissions";
@@ -9,12 +10,24 @@ import { StepIDBack } from "./StepIDBack";
 import { StepSelfie } from "./StepSelfie";
 import { StepVerificationComplete } from "./StepVerificationComplete";
 import { StepPrivacy } from "./StepPrivacy";
+import { StepMembershipRequirements } from "./StepMembershipRequirements";
+import { StepPersonalDetails } from "./StepPersonalDetails";
+import { StepAddress } from "./StepAddress";
+import { StepBeneficiaries } from "./StepBeneficiaries";
+import { StepPMES } from "./StepPMES";
+import { StepSubscription } from "./StepSubscription";
+import { StepPasscode } from "./StepPasscode";
 
-type Step = "welcome" | "permissions" | "phone" | "otp" | "id-front" | "id-back" | "selfie" | "verified" | "privacy";
+type Step =
+  | "welcome" | "permissions" | "phone" | "otp"
+  | "id-front" | "id-back" | "selfie" | "verified" | "privacy"
+  | "membership" | "personal" | "address" | "beneficiaries"
+  | "pmes" | "subscription" | "passcode";
 
 export function OnboardingFlow() {
   const [step, setStep] = useState<Step>("welcome");
   const [phone, setPhone] = useState("");
+  const navigate = useNavigate();
 
   const goTo = useCallback((s: Step) => setStep(s), []);
 
@@ -44,7 +57,21 @@ export function OnboardingFlow() {
       case "verified":
         return <StepVerificationComplete onNext={() => goTo("privacy")} />;
       case "privacy":
-        return <StepPrivacy onNext={() => alert("Onboarding complete!")} onBack={() => goTo("verified")} />;
+        return <StepPrivacy onNext={() => goTo("membership")} onBack={() => goTo("verified")} />;
+      case "membership":
+        return <StepMembershipRequirements onNext={() => goTo("personal")} />;
+      case "personal":
+        return <StepPersonalDetails onNext={() => goTo("address")} />;
+      case "address":
+        return <StepAddress onNext={() => goTo("beneficiaries")} onBack={() => goTo("personal")} />;
+      case "beneficiaries":
+        return <StepBeneficiaries onNext={() => goTo("pmes")} onBack={() => goTo("address")} />;
+      case "pmes":
+        return <StepPMES onNext={() => goTo("subscription")} />;
+      case "subscription":
+        return <StepSubscription onNext={() => goTo("passcode")} />;
+      case "passcode":
+        return <StepPasscode onNext={() => navigate({ to: "/dashboard" })} />;
     }
   };
 

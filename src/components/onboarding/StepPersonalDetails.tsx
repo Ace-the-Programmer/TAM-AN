@@ -1,0 +1,116 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+interface Props {
+  onNext: () => void;
+}
+
+export function StepPersonalDetails({ onNext }: Props) {
+  return (
+    <div className="flex flex-col h-full">
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-foreground">Membership Application</h1>
+        <p className="text-muted-foreground text-sm mt-1">Please provide your personal details.</p>
+      </div>
+
+      <div className="flex-1 overflow-y-auto pr-1 -mr-1 space-y-4 pb-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="col-span-2">
+            <Label htmlFor="branch">Branch Name</Label>
+            <Input id="branch" defaultValue="Banaue Branch" readOnly className="mt-1.5 bg-muted" />
+          </div>
+          <div>
+            <Label htmlFor="lastName">Last Name</Label>
+            <Input id="lastName" placeholder="Dela Cruz" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="firstName">First Name</Label>
+            <Input id="firstName" placeholder="Juan" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="middleName">Middle Name</Label>
+            <Input id="middleName" placeholder="Santos" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="sex">Sex</Label>
+            <Select>
+              <SelectTrigger className="mt-1.5">
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="male">Male</SelectItem>
+                <SelectItem value="female">Female</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="birthPlace">Birth Place</Label>
+            <Input id="birthPlace" placeholder="Banaue, Ifugao" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="birthDate">Birth Date</Label>
+            <Input id="birthDate" type="date" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="civilStatus">Civil Status</Label>
+            <Select>
+              <SelectTrigger className="mt-1.5">
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="single">Single</SelectItem>
+                <SelectItem value="married">Married</SelectItem>
+                <SelectItem value="widowed">Widowed</SelectItem>
+                <SelectItem value="separated">Separated</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="genderIdentity">Gender Identity</Label>
+            <Input id="genderIdentity" placeholder="e.g. Male, Female, Non-binary" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="phone">Phone Number</Label>
+            <Input id="phone" placeholder="+63 9XX XXX XXXX" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="email">Email</Label>
+            <Input id="email" type="email" placeholder="juan@email.com" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="occupation">Occupation</Label>
+            <Input id="occupation" placeholder="Farmer" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="annualIncome">Annual Income</Label>
+            <Input id="annualIncome" placeholder="₱120,000" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="dependents">No. of Dependents</Label>
+            <Input id="dependents" type="number" placeholder="2" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="religion">Religion</Label>
+            <Input id="religion" placeholder="Catholic" className="mt-1.5" />
+          </div>
+          <div>
+            <Label htmlFor="tin">TIN</Label>
+            <Input id="tin" placeholder="XXX-XXX-XXX-XXX" className="mt-1.5" />
+          </div>
+        </div>
+      </div>
+
+      <Button variant="brand" size="xl" className="w-full mt-4" onClick={onNext}>
+        Next
+      </Button>
+    </div>
+  );
+}
