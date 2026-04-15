@@ -6,7 +6,6 @@ import {
   MoreHorizontal,
   CreditCard,
   User,
-  Landmark,
   ChevronRight,
   AlertTriangle,
   ShieldX,
@@ -17,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { DashboardHistory } from "./DashboardHistory";
 import { DashboardChat } from "./DashboardChat";
 import { DashboardMore } from "./DashboardMore";
+import logo from "@/assets/logo.png";
 
 type Tab = "home" | "history" | "chat" | "more";
 
@@ -47,9 +47,7 @@ export function DashboardHome() {
       {/* Sidebar */}
       <aside className="hidden lg:flex w-64 border-r border-border flex-col bg-card">
         <div className="p-6 flex items-center gap-3 border-b border-border">
-          <div className="w-9 h-9 rounded-xl bg-brand flex items-center justify-center">
-            <Landmark className="w-5 h-5 text-brand-foreground" />
-          </div>
+          <img src={logo} alt="TAM-AN BMPC" className="w-9 h-9 object-contain" />
           <span className="font-bold text-foreground">TAM-AN BMPC</span>
         </div>
         <nav className="flex-1 p-4 space-y-1">
