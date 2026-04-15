@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { BrandPanel } from "./BrandPanel";
+
 import { StepWelcome } from "./StepWelcome";
 import { StepPermissions } from "./StepPermissions";
 import { StepPhone } from "./StepPhone";
@@ -76,12 +76,9 @@ export function OnboardingFlow() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <BrandPanel />
-      <div className="flex-1 flex items-center justify-center p-6 lg:p-12 bg-background">
-        <div className="w-full max-w-[450px] min-h-[600px] flex flex-col">
-          {renderStep()}
-        </div>
+    <div className="min-h-screen bg-background flex items-center justify-center p-6">
+      <div className="w-full max-w-[480px] min-h-[600px] flex flex-col">
+        {renderStep()}
       </div>
     </div>
   );
