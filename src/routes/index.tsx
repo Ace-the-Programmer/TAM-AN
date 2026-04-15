@@ -1,26 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "TAM-AN BMPC — Your Cooperative, Digitally Managed" },
+      { name: "description", content: "Onboarding and KYC verification for Tam-an Banaue Multipurpose Cooperative members." },
+      { property: "og:title", content: "TAM-AN BMPC — Your Cooperative, Digitally Managed" },
+      { property: "og:description", content: "Onboarding and KYC verification for Tam-an Banaue Multipurpose Cooperative members." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
 function Index() {
-  return <PlaceholderIndex />;
+  return <OnboardingFlow />;
 }
