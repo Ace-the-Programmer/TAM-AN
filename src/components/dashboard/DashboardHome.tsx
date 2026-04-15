@@ -14,12 +14,17 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { DashboardHistory } from "./DashboardHistory";
+import { DashboardChat } from "./DashboardChat";
+import { DashboardMore } from "./DashboardMore";
 
-const navItems = [
-  { icon: Home, label: "Home", active: true },
-  { icon: Clock, label: "History", active: false },
-  { icon: MessageCircle, label: "Chat", active: false },
-  { icon: MoreHorizontal, label: "More", active: false },
+type Tab = "home" | "history" | "chat" | "more";
+
+const navItems: { icon: typeof Home; label: string; tab: Tab }[] = [
+  { icon: Home, label: "Home", tab: "home" },
+  { icon: Clock, label: "History", tab: "history" },
+  { icon: MessageCircle, label: "Chat", tab: "chat" },
+  { icon: MoreHorizontal, label: "More", tab: "more" },
 ];
 
 const steps = [
@@ -30,6 +35,7 @@ const steps = [
 ];
 
 export function DashboardHome() {
+  const [activeTab, setActiveTab] = useState<Tab>("home");
   const [showLoanError, setShowLoanError] = useState(false);
 
   if (showLoanError) {
@@ -50,8 +56,9 @@ export function DashboardHome() {
           {navItems.map((item) => (
             <button
               key={item.label}
+              onClick={() => setActiveTab(item.tab)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                item.active
+                activeTab === item.tab
                   ? "bg-brand-light text-brand"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
@@ -81,46 +88,68 @@ export function DashboardHome() {
           </button>
         </header>
 
-        {/* Dashboard content */}
-        <main className="flex-1 p-6 lg:p-8 max-w-3xl mx-auto w-full space-y-6">
-          {/* Credit Limit Card */}
-          <div className="rounded-2xl bg-gradient-to-br from-brand to-[oklch(0.55_0.22_280)] p-6 text-brand-foreground relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-brand-foreground/5 -translate-y-10 translate-x-10" />
-            <div className="relative z-10">
-              <div className="flex items-center gap-2 mb-1">
-                <CreditCard className="w-4 h-4 opacity-80" />
-                <p className="text-sm opacity-80">Pre-approved Credit Limit</p>
+        {/* Tab content */}
+        {activeTab === "home" && (
+          <main className="flex-1 p-6 lg:p-8 max-w-3xl mx-auto w-full space-y-6">
+            {/* Credit Limit Card */}
+            <div className="rounded-2xl bg-gradient-to-br from-brand to-[oklch(0.55_0.22_280)] p-6 text-brand-foreground relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-brand-foreground/5 -translate-y-10 translate-x-10" />
+              <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-1">
+                  <CreditCard className="w-4 h-4 opacity-80" />
+                  <p className="text-sm opacity-80">Pre-approved Credit Limit</p>
+                </div>
+                <p className="text-4xl font-extrabold tracking-tight">₱15,000</p>
               </div>
-              <p className="text-4xl font-extrabold tracking-tight">₱15,000</p>
             </div>
-          </div>
 
-          {/* Steps Card */}
-          <div className="border border-border rounded-2xl bg-card p-6 space-y-5">
-            <h2 className="text-lg font-bold text-foreground">Apply in 4 easy steps</h2>
-            <ol className="space-y-3">
-              {steps.map((s, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-brand-light text-brand text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    {i + 1}
-                  </span>
-                  <span className="text-sm text-foreground">{s}</span>
-                </li>
-              ))}
-            </ol>
-            <Button variant="outline" className="rounded-full gap-2" size="sm">
-              <BookOpen className="w-4 h-4" />
-              Read the FAQ
-              <ChevronRight className="w-3 h-3" />
+            {/* Steps Card */}
+            <div className="border border-border rounded-2xl bg-card p-6 space-y-5">
+              <h2 className="text-lg font-bold text-foreground">Apply in 4 easy steps</h2>
+              <ol className="space-y-3">
+                {steps.map((s, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-brand-light text-brand text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm text-foreground">{s}</span>
+                  </li>
+                ))}
+              </ol>
+              <Button variant="outline" className="rounded-full gap-2" size="sm">
+                <BookOpen className="w-4 h-4" />
+                Read the FAQ
+                <ChevronRight className="w-3 h-3" />
+              </Button>
+            </div>
+
+            {/* Apply Button */}
+            <Button variant="brand" size="xl" className="w-full" onClick={() => setShowLoanError(true)}>
+              Apply
             </Button>
-          </div>
+          </main>
+        )}
 
-          {/* Apply Button */}
-          <Button variant="brand" size="xl" className="w-full" onClick={() => setShowLoanError(true)}>
-            Apply
-          </Button>
-        </main>
+        {activeTab === "history" && <DashboardHistory />}
+        {activeTab === "chat" && <DashboardChat />}
+        {activeTab === "more" && <DashboardMore />}
       </div>
+
+      {/* Mobile bottom nav */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 border-t border-border bg-card flex justify-around py-2 z-50">
+        {navItems.map((item) => (
+          <button
+            key={item.label}
+            onClick={() => setActiveTab(item.tab)}
+            className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium transition-colors ${
+              activeTab === item.tab ? "text-brand" : "text-muted-foreground"
+            }`}
+          >
+            <item.icon className="w-5 h-5" />
+            {item.label}
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
