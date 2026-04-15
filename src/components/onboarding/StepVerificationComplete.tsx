@@ -14,8 +14,8 @@ export function StepVerificationComplete({ onNext }: Props) {
       </div>
 
       <div className="flex-1 flex flex-col items-center justify-center gap-6">
-        <div className="w-20 h-20 rounded-full bg-brand-light flex items-center justify-center">
-          <ShieldCheck className="w-10 h-10 text-brand" />
+        <div className="w-24 h-24 rounded-full bg-brand-light flex items-center justify-center">
+          <ShieldCheck className="w-12 h-12 text-brand" />
         </div>
         <div className="text-center">
           <h1 className="text-2xl font-bold text-foreground">Verification Complete</h1>
