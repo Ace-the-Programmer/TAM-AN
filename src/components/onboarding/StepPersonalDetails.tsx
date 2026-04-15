@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { FormProgressTracker } from "./FormProgressTracker";
 
 interface Props {
   onNext: () => void;
@@ -16,9 +17,10 @@ interface Props {
 export function StepPersonalDetails({ onNext }: Props) {
   return (
     <div className="flex flex-col h-full">
-      <div className="mb-6">
+      <div className="mb-6 text-center">
         <h1 className="text-2xl font-bold text-foreground">Membership Application</h1>
-        <p className="text-muted-foreground text-sm mt-1">Please provide your personal details.</p>
+        <p className="text-muted-foreground text-sm mt-1 mb-6">Please provide your personal details.</p>
+        <FormProgressTracker currentStep={1} />
       </div>
 
       <div className="flex-1 overflow-y-auto pr-1 -mr-1 space-y-4 pb-4">

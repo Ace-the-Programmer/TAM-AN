@@ -9,7 +9,7 @@ export function DashboardChat() {
     <div className="flex-1 flex flex-col">
       {/* Chat header */}
       <div className="px-6 py-4 border-b border-border flex items-center gap-3">
-        <img src={logo} alt="TAM-AN BMPC" className="w-10 h-10 object-contain" />
+        <img src={logo} alt="TAM-AN BMPC Logo" className="h-8 w-auto object-contain" />
         <div>
           <p className="text-sm font-semibold text-foreground">Customer care</p>
           <p className="text-xs text-muted-foreground">We're here to help</p>

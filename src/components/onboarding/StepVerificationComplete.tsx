@@ -8,12 +8,12 @@ interface Props {
 
 export function StepVerificationComplete({ onNext }: Props) {
   return (
-    <div className="flex flex-col h-full items-center">
+    <div className="flex-1 flex flex-col w-full h-full items-center">
       <div className="w-full mb-8">
         <IDProgressTracker currentStep={3} />
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center -mt-20">
+      <div className="flex-1 flex flex-col items-center justify-center">
         <div className="w-28 h-28 rounded-full bg-brand-light flex items-center justify-center mb-8">
           <ShieldCheck className="w-14 h-14 text-brand" />
         </div>

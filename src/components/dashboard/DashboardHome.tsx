@@ -46,9 +46,8 @@ export function DashboardHome() {
     <div className="flex min-h-screen bg-background">
       {/* Sidebar */}
       <aside className="hidden lg:flex w-64 border-r border-border flex-col bg-card">
-        <div className="p-6 flex items-center gap-3 border-b border-border">
-          <img src={logo} alt="TAM-AN BMPC" className="w-9 h-9 object-contain" />
-          <span className="font-bold text-foreground">TAM-AN BMPC</span>
+        <div className="p-6 flex items-center justify-center border-b border-border">
+          <img src={logo} alt="TAM-AN BMPC Logo" className="h-12 w-auto object-contain" />
         </div>
         <nav className="flex-1 p-4 space-y-1">
           {navItems.map((item) => (

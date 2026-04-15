@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import logo from "@/assets/logo.png";
 
 interface Props {
   onNext: () => void;
@@ -34,8 +33,7 @@ export function StepSubscription({ onNext }: Props) {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center gap-3 mb-6">
-        <img src={logo} alt="TAM-AN BMPC" className="w-8 h-8 object-contain" />
+      <div className="flex items-center justify-center gap-3 mb-6">
         <h1 className="text-xl font-bold text-foreground">Subscription Agreement</h1>
       </div>
 

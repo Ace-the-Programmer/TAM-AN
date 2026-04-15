@@ -29,10 +29,12 @@ export function StepOTP({ phone, onNext, onBack }: Props) {
         <ChevronLeft className="w-6 h-6" />
       </button>
 
-      <h1 className="text-2xl font-bold text-foreground">Verify your mobile number</h1>
-      <p className="mt-2 text-muted-foreground text-sm">
-        Enter the code from the SMS we've sent to +63{phone}
-      </p>
+      <div className="text-center">
+        <h1 className="text-2xl font-bold text-foreground">Verify your mobile number</h1>
+        <p className="mt-2 text-muted-foreground text-sm">
+          Enter the code from the SMS we've sent to +63{phone}
+        </p>
+      </div>
 
       <div className="mt-8 flex justify-center">
         <InputOTP maxLength={6} value={otp} onChange={setOtp}>

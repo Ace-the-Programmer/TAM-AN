@@ -12,8 +12,10 @@ export function StepPhone({ onNext }: Props) {
   return (
     <div className="flex flex-col h-full">
       <div className="flex-1">
-        <h1 className="text-2xl font-bold text-foreground">Enter your mobile number</h1>
-        <p className="mt-2 text-muted-foreground text-sm">Log in or create your member account</p>
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-foreground">Enter your mobile number</h1>
+          <p className="mt-2 text-muted-foreground text-sm">Log in or create your member account</p>
+        </div>
 
         <div className="mt-8 flex items-center gap-2">
           <div className="h-12 px-4 rounded-xl bg-surface flex items-center text-sm font-medium text-surface-foreground shrink-0 border border-border">

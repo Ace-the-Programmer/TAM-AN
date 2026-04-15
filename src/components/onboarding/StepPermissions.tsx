@@ -28,10 +28,12 @@ export function StepPermissions({ onNext }: Props) {
   return (
     <div className="flex flex-col h-full">
       <div className="flex-1">
-        <h1 className="text-2xl font-bold text-foreground">Before we get started</h1>
-        <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-          To ensure a smooth and secure application, TAM-AN BMPC needs access to the following:
-        </p>
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-foreground">Before we get started</h1>
+          <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+            To ensure a smooth and secure application, TAM-AN BMPC needs access to the following:
+          </p>
+        </div>
 
         <div className="mt-6 flex flex-col gap-4">
           {permissions.map(({ icon: Icon, label, description }) => (

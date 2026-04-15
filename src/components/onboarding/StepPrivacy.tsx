@@ -34,14 +34,16 @@ export function StepPrivacy({ onNext, onBack }: Props) {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center gap-3 mb-6">
-        <button onClick={onBack} className="text-foreground hover:text-brand transition-colors">
+      <div className="flex items-center justify-center relative mb-6 min-h-8">
+        <button onClick={onBack} className="absolute left-0 text-foreground hover:text-brand transition-colors">
           <ChevronLeft className="w-6 h-6" />
         </button>
-        <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center">
-          <Shield className="w-4 h-4 text-brand" />
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center">
+            <Shield className="w-4 h-4 text-brand" />
+          </div>
+          <h1 className="text-xl font-bold text-foreground">Privacy Notice & Consent</h1>
         </div>
-        <h1 className="text-xl font-bold text-foreground">Privacy Notice & Consent</h1>
       </div>
 
       {/* Scrollable content */}

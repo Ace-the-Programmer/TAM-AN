@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { FormProgressTracker } from "./FormProgressTracker";
 
 interface Props {
   onNext: () => void;
@@ -36,9 +37,10 @@ function BeneficiaryCard({ num }: { num: number }) {
 export function StepBeneficiaries({ onNext, onBack }: Props) {
   return (
     <div className="flex flex-col h-full">
-      <div className="mb-6">
+      <div className="mb-6 text-center">
         <h1 className="text-2xl font-bold text-foreground">Beneficiaries</h1>
-        <p className="text-muted-foreground text-sm mt-1">In case of member's incapacity or death.</p>
+        <p className="text-muted-foreground text-sm mt-1 mb-6">In case of member's incapacity or death.</p>
+        <FormProgressTracker currentStep={3} />
       </div>
 
       <div className="flex-1 overflow-y-auto pr-1 -mr-1 space-y-4 pb-4">

@@ -9,7 +9,7 @@ interface Props {
 export function StepPMES({ onNext }: Props) {
   return (
     <div className="flex flex-col h-full">
-      <div className="mb-6">
+      <div className="mb-6 text-center">
         <h1 className="text-2xl font-bold text-foreground">Welcome to Tam-an BMPC</h1>
         <p className="text-muted-foreground text-sm mt-1">
           Watch the Pre-Membership Education Seminar (PMES) to continue.
@@ -38,7 +38,7 @@ export function StepPMES({ onNext }: Props) {
       </div>
 
       <Button variant="brand" size="xl" className="w-full mt-6" onClick={onNext}>
-        Pay ₱100 & Complete Application
+        Complete Application
       </Button>
     </div>
   );
