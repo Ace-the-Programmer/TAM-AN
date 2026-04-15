@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Landmark, Paperclip, ArrowUp } from "lucide-react";
+import { Paperclip, ArrowUp } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 export function DashboardChat() {
   const [message, setMessage] = useState("");
@@ -8,9 +9,7 @@ export function DashboardChat() {
     <div className="flex-1 flex flex-col">
       {/* Chat header */}
       <div className="px-6 py-4 border-b border-border flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-brand-light flex items-center justify-center">
-          <Landmark className="w-5 h-5 text-brand" />
-        </div>
+        <img src={logo} alt="TAM-AN BMPC" className="w-10 h-10 object-contain" />
         <div>
           <p className="text-sm font-semibold text-foreground">Customer care</p>
           <p className="text-xs text-muted-foreground">We're here to help</p>

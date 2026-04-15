@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Landmark } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 interface Props {
   onNext: () => void;
@@ -35,9 +35,7 @@ export function StepSubscription({ onNext }: Props) {
   return (
     <div className="flex flex-col h-full">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center">
-          <Landmark className="w-4 h-4 text-brand" />
-        </div>
+        <img src={logo} alt="TAM-AN BMPC" className="w-8 h-8 object-contain" />
         <h1 className="text-xl font-bold text-foreground">Subscription Agreement</h1>
       </div>
 
