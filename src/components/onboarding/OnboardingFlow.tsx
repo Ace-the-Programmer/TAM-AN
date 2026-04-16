@@ -56,11 +56,11 @@ export function OnboardingFlow() {
       case "selfie":
         return <StepSelfie onNext={() => goTo("verified")} />;
       case "verified":
-        return <StepVerificationComplete onNext={() => goTo("privacy")} />;
-      case "privacy":
-        return <StepPrivacy onNext={() => goTo("membership")} onBack={() => goTo("verified")} />;
+        return <StepVerificationComplete onNext={() => goTo("membership")} />;
       case "membership":
-        return <StepMembershipRequirements onNext={() => goTo("personal")} />;
+        return <StepMembershipRequirements onNext={() => goTo("privacy")} />;
+      case "privacy":
+        return <StepPrivacy onNext={() => goTo("personal")} onBack={() => goTo("membership")} />;
       case "personal":
         return <StepPersonalDetails onNext={() => goTo("address")} />;
       case "address":
