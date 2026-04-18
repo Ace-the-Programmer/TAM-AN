@@ -1,0 +1,226 @@
+import React from 'react';
+import { 
+  Home, 
+  ClipboardList, 
+  TrendingUp, 
+  ShieldCheck, 
+  Bell, 
+  UserCircle, 
+  ChevronDown,
+  Clipboard,
+  ShieldAlert,
+  CheckCircle2,
+  XCircle,
+  Check
+} from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+export default function LoanOfficerDashboard() {
+  return (
+    <div className="min-h-screen bg-slate-50 flex font-sans">
+      
+      {/* SIDEBAR (Updated Design, Kept Loan Officer Content) */}
+      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col">
+        {/* Logo Area */}
+        <div className="h-20 flex items-center px-6 border-b border-transparent">
+          <div className="flex items-center gap-2 text-blue-900 font-bold text-xl tracking-tight">
+            <div className="w-10 h-10 rounded-full border-2 border-blue-500 flex items-center justify-center text-[10px] text-blue-600 font-black">
+              coop
+            </div>
+            TAM-AN <span className="text-blue-800">BMPC</span>
+          </div>
+        </div>
+
+        {/* Sidebar Context Header */}
+        <div className="px-6 py-4">
+          <h2 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Loan Officer</h2>
+          <p className="text-xs text-slate-400 mt-1 leading-tight">Validate submissions & set credit limits</p>
+        </div>
+
+        {/* Navigation - Updated to match requested image design */}
+        <nav className="flex-1 px-4 py-2 space-y-1">
+          <a href="#" className="flex items-center gap-4 px-5 py-3.5 bg-blue-100/80 text-blue-600 rounded-2xl font-medium transition-colors">
+            <Home className="w-5 h-5" />
+            Overview
+          </a>
+          <a href="#" className="flex items-center gap-4 px-5 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-2xl font-medium transition-colors">
+            <ClipboardList className="w-5 h-5" />
+            Validation Queue
+          </a>
+          <a href="#" className="flex items-center gap-4 px-5 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-2xl font-medium transition-colors">
+            <TrendingUp className="w-5 h-5" />
+            Pre-Approve Limits
+          </a>
+          <a href="#" className="flex items-center gap-4 px-5 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-2xl font-medium transition-colors">
+            <ShieldCheck className="w-5 h-5" />
+            Eligibility Checks
+          </a>
+        </nav>
+      </aside>
+
+      {/* MAIN CONTENT */}
+      <main className="flex-1 flex flex-col min-h-screen overflow-hidden">
+        
+        {/* Header */}
+        <header className="h-20 bg-white/50 flex items-center justify-end px-8 gap-6">
+          <button className="text-slate-400 hover:text-slate-600 transition-colors">
+            <Bell className="w-6 h-6" />
+          </button>
+          <div className="flex items-center gap-3 bg-white border border-slate-200 py-2 px-4 rounded-full cursor-pointer hover:bg-slate-50 transition-colors shadow-sm">
+            <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+              <UserCircle className="w-5 h-5" />
+            </div>
+            <span className="font-medium text-sm text-slate-700">Loan Officer</span>
+            <ChevronDown className="w-4 h-4 text-slate-400" />
+          </div>
+        </header>
+
+        {/* Dashboard Content */}
+        <div className="flex-1 overflow-auto p-8 pt-4">
+          
+          <div className="mb-8">
+            <h1 className="text-3xl font-semibold text-slate-900">Loan Officer</h1>
+            <p className="text-slate-500 mt-1">Validate submissions & set credit limits</p>
+          </div>
+
+          {/* Stats Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <Card className="shadow-sm border-slate-200 rounded-2xl">
+              <CardContent className="p-6 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">In Validation Queue</p>
+                  <h3 className="text-3xl font-semibold text-slate-900">3</h3>
+                </div>
+                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
+                  <Clipboard className="w-6 h-6" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-sm border-slate-200 rounded-2xl">
+              <CardContent className="p-6 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Pending Approvals</p>
+                  <h3 className="text-3xl font-semibold text-slate-900">1</h3>
+                </div>
+                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-sm">
+                  <ShieldAlert className="w-6 h-6" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-sm border-slate-200 rounded-2xl">
+              <CardContent className="p-6 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Approved This Week</p>
+                  <h3 className="text-3xl font-semibold text-slate-900">18</h3>
+                </div>
+                <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-500">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-sm border-slate-200 rounded-2xl">
+              <CardContent className="p-6 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Avg. Pre-Approve Limit</p>
+                  <h3 className="text-3xl font-semibold text-slate-900">₱62,000.00</h3>
+                </div>
+                <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center text-slate-600">
+                  <TrendingUp className="w-6 h-6" />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Member Validation Queue */}
+          <Card className="mb-8 shadow-sm border-slate-200 rounded-2xl">
+            <CardHeader className="pb-4 pt-6 px-6">
+              <CardTitle className="text-lg font-semibold text-slate-800">Member validation queue</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 px-6 pb-6">
+              {[
+                { name: 'Juan Dela Cruz', detail: 'Verify Government ID (OCR)', time: '2026-04-17 09:14' },
+                { name: 'Pedro Lim', detail: 'PMES completion check', time: '2026-04-17 10:02' },
+                { name: 'Mark Villanueva', detail: 'Pre-approve credit limit', time: '2026-04-17 11:30' }
+              ].map((item, i) => (
+                <div key={i} className="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+                  <div>
+                    <h4 className="text-base font-semibold text-slate-900">{item.name}</h4>
+                    <p className="text-sm text-slate-500 mt-0.5">{item.detail} · submitted {item.time}</p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <button className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors">
+                      <XCircle className="w-4 h-4 text-slate-500" />
+                      Reject
+                    </button>
+                    <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-5 flex items-center gap-2 shadow-sm">
+                      <Check className="w-4 h-4" />
+                      Approve
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          {/* Loan applications awaiting decision */}
+          <Card className="mb-8 shadow-sm border-slate-200 rounded-2xl">
+            <CardHeader className="pb-0 pt-6 px-6 border-b border-transparent">
+              <CardTitle className="text-lg font-semibold text-slate-800 mb-4">Loan applications awaiting decision</CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-transparent hover:bg-transparent border-slate-100">
+                    <TableHead className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Loan ID</TableHead>
+                    <TableHead className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Member</TableHead>
+                    <TableHead className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Principal / Rate</TableHead>
+                    <TableHead className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</TableHead>
+                    <TableHead className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Action</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {[
+                    { id: 'LN-2031', name: 'Maria Santos', amount: '₱50,000.00', rate: '1.5%', status: 'Active', statusType: 'active' },
+                    { id: 'LN-2032', name: 'Ana Reyes', amount: '₱30,000.00', rate: '1.5%', status: 'Fully Paid', statusType: 'paid' },
+                    { id: 'LN-2033', name: 'Liza Aquino', amount: '₱100,000.00', rate: '1.25%', status: 'Active', statusType: 'active' },
+                    { id: 'LN-2034', name: 'Mark Villanueva', amount: '₱15,000.00', rate: '1.5%', status: 'Pending Approval', statusType: 'pending' },
+                  ].map((loan) => (
+                    <TableRow key={loan.id} className="hover:bg-slate-50/80 transition-colors border-slate-100">
+                      <TableCell className="px-6 py-4 text-sm text-slate-600">{loan.id}</TableCell>
+                      <TableCell className="px-6 py-4 text-sm font-medium text-slate-900">{loan.name}</TableCell>
+                      <TableCell className="px-6 py-4">
+                        <div className="flex items-center gap-1">
+                          <span className="text-sm font-medium text-slate-900">{loan.amount}</span>
+                          <span className="text-sm text-slate-500">{loan.rate}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="px-6 py-4">
+                        <Badge variant="outline" className={`border-0 font-medium ${
+                          loan.statusType === 'active' ? 'bg-emerald-50 text-emerald-600' : 
+                          loan.statusType === 'pending' ? 'bg-orange-50 text-orange-600' : 
+                          'bg-slate-100 text-slate-600'
+                        }`}>
+                          {loan.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="px-6 py-4 text-sm font-semibold text-right text-slate-700 cursor-pointer hover:text-slate-900 hover:underline">
+                        Review
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+        </div>
+      </main>
+    </div>
+  );
+}
