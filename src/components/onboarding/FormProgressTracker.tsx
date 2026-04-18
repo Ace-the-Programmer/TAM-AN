@@ -5,9 +5,9 @@ interface Props {
 }
 
 const steps = [
-  { label: "Personal", step: 1 },
-  { label: "Address", step: 2 },
-  { label: "Beneficiaries", step: 3 },
+  { label: "Application", step: 1 },
+  { label: "PMES", step: 2 },
+  { label: "Upload", step: 3 },
 ];
 
 export function FormProgressTracker({ currentStep }: Props) {

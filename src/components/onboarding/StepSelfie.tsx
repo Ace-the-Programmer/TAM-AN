@@ -16,9 +16,7 @@ export function StepSelfie({ onNext }: Props) {
         </p>
       </div>
 
-      <div className="w-full mt-6">
-        <IDProgressTracker currentStep={3} />
-      </div>
+      <div className="w-full mt-6" />
 
       <div className="flex-1 flex items-center justify-center w-full">
         <div className="w-56 h-56 border-2 border-dashed border-brand rounded-full flex items-center justify-center">

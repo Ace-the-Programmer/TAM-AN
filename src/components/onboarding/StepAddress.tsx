@@ -52,7 +52,7 @@ export function StepAddress({ onNext, onBack }: Props) {
       <div className="mb-6 text-center">
         <h1 className="text-2xl font-bold text-foreground">Present Address</h1>
         <p className="text-muted-foreground text-sm mt-1 mb-6">Enter your home and business address.</p>
-        <FormProgressTracker currentStep={2} />
+        <FormProgressTracker currentStep={1} />
       </div>
 
       <div className="flex-1 overflow-y-auto pr-1 -mr-1 space-y-6 pb-4">

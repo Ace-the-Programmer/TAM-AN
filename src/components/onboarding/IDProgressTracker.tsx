@@ -7,12 +7,11 @@ interface Props {
 const steps = [
   { label: "Front", step: 1 },
   { label: "Back", step: 2 },
-  { label: "Selfie", step: 3 },
 ];
 
 export function IDProgressTracker({ currentStep }: Props) {
   return (
-    <div className="flex items-center justify-between w-full max-w-[260px] mx-auto">
+    <div className="flex items-center justify-center w-full max-w-[260px] mx-auto">
       {steps.map(({ label, step }, i) => {
         const isComplete = step < currentStep;
         const isActive = step === currentStep;

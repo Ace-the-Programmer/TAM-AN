@@ -16,6 +16,7 @@ import { StepPersonalDetails } from "./StepPersonalDetails";
 import { StepAddress } from "./StepAddress";
 import { StepBeneficiaries } from "./StepBeneficiaries";
 import { StepPMES } from "./StepPMES";
+import { StepUpload } from "./StepUpload";
 import { StepSubscription } from "./StepSubscription";
 import { StepPasscode } from "./StepPasscode";
 
@@ -23,7 +24,7 @@ type Step =
   | "welcome" | "permissions" | "phone" | "otp"
   | "id-front" | "id-back" | "selfie" | "verified" | "privacy"
   | "membership" | "personal" | "address" | "beneficiaries"
-  | "pmes" | "subscription" | "passcode";
+  | "pmes" | "upload" | "subscription" | "passcode";
 
 export function OnboardingFlow() {
   const [step, setStep] = useState<Step>("welcome");
@@ -48,11 +49,7 @@ export function OnboardingFlow() {
           />
         );
       case "otp":
-        return <StepOTP phone={phone} onNext={() => goTo("id-front")} onBack={() => goTo("phone")} />;
-      case "id-front":
-        return <StepIDFront onNext={() => goTo("id-back")} />;
-      case "id-back":
-        return <StepIDBack onNext={() => goTo("selfie")} />;
+        return <StepOTP phone={phone} onNext={() => goTo("selfie")} onBack={() => goTo("phone")} />;
       case "selfie":
         return <StepSelfie onNext={() => goTo("verified")} />;
       case "verified":
@@ -60,7 +57,21 @@ export function OnboardingFlow() {
       case "membership":
         return <StepMembershipRequirements onNext={() => goTo("privacy")} />;
       case "privacy":
-        return <StepPrivacy onNext={() => goTo("personal")} onBack={() => goTo("membership")} />;
+        return <StepPrivacy onNext={() => goTo("id-front")} onBack={() => goTo("membership")} />;
+      case "id-front":
+        return (
+          <StepIDFront
+            onNext={(idType) => {
+              if (idType === "passport") {
+                goTo("personal");
+              } else {
+                goTo("id-back");
+              }
+            }}
+          />
+        );
+      case "id-back":
+        return <StepIDBack onNext={() => goTo("personal")} />;
       case "personal":
         return <StepPersonalDetails onNext={() => goTo("address")} />;
       case "address":
@@ -68,7 +79,9 @@ export function OnboardingFlow() {
       case "beneficiaries":
         return <StepBeneficiaries onNext={() => goTo("pmes")} onBack={() => goTo("address")} />;
       case "pmes":
-        return <StepPMES onNext={() => goTo("subscription")} />;
+        return <StepPMES onNext={() => goTo("upload")} />;
+      case "upload":
+        return <StepUpload onNext={() => goTo("subscription")} onBack={() => goTo("pmes")} />;
       case "subscription":
         return <StepSubscription onNext={() => goTo("passcode")} />;
       case "passcode":

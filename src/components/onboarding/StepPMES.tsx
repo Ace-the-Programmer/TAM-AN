@@ -1,6 +1,7 @@
 import { Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { FormProgressTracker } from "./FormProgressTracker";
 
 interface Props {
   onNext: () => void;
@@ -11,9 +12,10 @@ export function StepPMES({ onNext }: Props) {
     <div className="flex flex-col h-full">
       <div className="mb-6 text-center">
         <h1 className="text-2xl font-bold text-foreground">Welcome to Tam-an BMPC</h1>
-        <p className="text-muted-foreground text-sm mt-1">
+        <p className="text-muted-foreground text-sm mt-1 mb-6">
           Watch the Pre-Membership Education Seminar (PMES) to continue.
         </p>
+        <FormProgressTracker currentStep={2} />
       </div>
 
       <div className="flex-1 flex flex-col gap-4">
