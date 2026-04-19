@@ -13,7 +13,7 @@ export function StepPhone({ onNext }: Props) {
     <div className="flex flex-col h-full">
       <div className="flex-1">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-foreground">Enter your mobile number</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">Enter your mobile number</h1>
           <p className="mt-2 text-muted-foreground text-sm">Log in or create your member account</p>
         </div>
 
@@ -23,9 +23,21 @@ export function StepPhone({ onNext }: Props) {
           </div>
           <Input
             type="tel"
-            placeholder="9XX XXX XXXX"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            placeholder="9XX-XXX-XXXX"
+            value={
+              phone.length > 6
+                ? `${phone.slice(0, 3)}-${phone.slice(3, 6)}-${phone.slice(6)}`
+                : phone.length > 3
+                ? `${phone.slice(0, 3)}-${phone.slice(3)}`
+                : phone
+            }
+            onChange={(e) => {
+              let val = e.target.value.replace(/\D/g, '');
+              if (val.length > 0 && val[0] !== '9') {
+                val = val.replace(/^[^9]+/, '');
+              }
+              setPhone(val.slice(0, 10));
+            }}
             className="h-12 rounded-xl bg-surface text-base border-border"
           />
         </div>

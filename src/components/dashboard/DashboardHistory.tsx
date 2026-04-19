@@ -80,7 +80,7 @@ export function DashboardHistory() {
   });
 
   return (
-    <main className="flex-1 p-6 lg:p-8 max-w-3xl mx-auto w-full space-y-6">
+    <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-3xl mx-auto w-full space-y-4 sm:space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-foreground mb-1">Payment History</h1>
         <p className="text-sm text-muted-foreground">All your transactions and e-receipts in one place.</p>

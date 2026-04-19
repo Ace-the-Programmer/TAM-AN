@@ -12,22 +12,22 @@ function BeneficiaryCard({ num }: { num: number }) {
   return (
     <div className="border border-border rounded-xl p-4 space-y-3">
       <h3 className="text-sm font-semibold text-foreground">Beneficiary {num}</h3>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="col-span-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="sm:col-span-2">
           <Label htmlFor={`b${num}-name`}>Full Name</Label>
-          <Input id={`b${num}-name`} placeholder="Full name" className="mt-1" />
+          <Input id={`b${num}-name`} placeholder="Enter full name" className="mt-1" />
         </div>
         <div>
           <Label htmlFor={`b${num}-relation`}>Relationship</Label>
-          <Input id={`b${num}-relation`} placeholder="Spouse" className="mt-1" />
+          <Input id={`b${num}-relation`} placeholder="Enter relationship" className="mt-1" />
         </div>
         <div>
           <Label htmlFor={`b${num}-dob`}>Birth Date</Label>
           <Input id={`b${num}-dob`} type="date" className="mt-1" />
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <Label htmlFor={`b${num}-address`}>Address</Label>
-          <Input id={`b${num}-address`} placeholder="Complete address" className="mt-1" />
+          <Input id={`b${num}-address`} placeholder="Enter address" className="mt-1" />
         </div>
       </div>
     </div>
@@ -37,8 +37,8 @@ function BeneficiaryCard({ num }: { num: number }) {
 export function StepBeneficiaries({ onNext, onBack }: Props) {
   return (
     <div className="flex flex-col h-full">
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold text-foreground">Beneficiaries</h1>
+      <div className="mb-4 sm:mb-6 text-center">
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Beneficiaries</h1>
         <p className="text-muted-foreground text-sm mt-1 mb-6">In case of member's incapacity or death.</p>
         <FormProgressTracker currentStep={1} />
       </div>

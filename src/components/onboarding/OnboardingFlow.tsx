@@ -106,8 +106,8 @@ export function OnboardingFlow() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <div className="w-full max-w-[480px] min-h-[600px] flex flex-col">
-        <div className="flex justify-center mb-8 shrink-0">
-          <img src={logo} alt="TAM-AN BMPC Logo" className="h-16 w-auto object-contain" />
+        <div className="flex justify-center mb-4 sm:mb-8 shrink-0">
+          <img src={logo} alt="TAM-AN BMPC Logo" className="h-12 sm:h-16 w-auto object-contain" />
         </div>
         {renderStep()}
       </div>

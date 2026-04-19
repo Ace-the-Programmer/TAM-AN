@@ -56,11 +56,11 @@ export function DashboardGrowth() {
         <h2 className="text-2xl font-black text-foreground tracking-tight">Our Growth in Numbers</h2>
       </div>
 
-      <div className="flex overflow-x-auto pb-4 -mx-6 px-6 lg:mx-0 lg:px-0 gap-4 snap-x hide-scrollbar">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-4">
         {/* Card 1 */}
         <div 
           ref={regularActive.elementRef}
-          className="relative shrink-0 w-64 lg:w-auto lg:flex-1 rounded-2xl bg-[#fffdf2] border border-amber-100/50 p-5 overflow-hidden snap-center shadow-sm"
+          className="relative w-full rounded-2xl bg-[#fffdf2] border border-amber-100/50 p-4 sm:p-5 overflow-hidden shadow-sm"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-full translate-x-1/3 -translate-y-1/3" />
           <div className="relative z-10 space-y-4">
@@ -81,7 +81,7 @@ export function DashboardGrowth() {
         {/* Card 2 */}
         <div 
           ref={associateActive.elementRef}
-          className="relative shrink-0 w-64 lg:w-auto lg:flex-1 rounded-2xl bg-[#f4faff] border border-blue-100 p-5 overflow-hidden snap-center shadow-sm"
+          className="relative w-full rounded-2xl bg-[#f4faff] border border-blue-100 p-4 sm:p-5 overflow-hidden shadow-sm"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50/80 rounded-full translate-x-1/3 -translate-y-1/3" />
           <div className="relative z-10 space-y-4">
@@ -102,7 +102,7 @@ export function DashboardGrowth() {
         {/* Card 3 */}
         <div 
           ref={yearsActive.elementRef}
-          className="relative shrink-0 w-64 lg:w-auto lg:flex-1 rounded-2xl bg-[#f8f6ff] border border-purple-100 p-5 overflow-hidden snap-center shadow-sm"
+          className="relative w-full rounded-2xl bg-[#f8f6ff] border border-purple-100 p-4 sm:p-5 overflow-hidden shadow-sm"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-full translate-x-1/3 -translate-y-1/3" />
           <div className="relative z-10 space-y-4">
@@ -133,3 +133,4 @@ export function DashboardGrowth() {
     </div>
   );
 }
+

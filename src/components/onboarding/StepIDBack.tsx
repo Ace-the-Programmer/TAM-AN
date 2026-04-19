@@ -10,7 +10,7 @@ export function StepIDBack({ onNext }: Props) {
   return (
     <div className="flex-1 flex flex-col w-full h-full">
       <div className="w-full text-center">
-        <h1 className="text-2xl font-bold text-foreground">Scan your Government ID</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Scan your Government ID</h1>
         <p className="mt-2 text-muted-foreground text-sm">
           Now flip your ID and scan the back side
         </p>

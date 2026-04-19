@@ -92,6 +92,7 @@ export function DashboardHome() {
   
   const initialFeesAmount = 700;
   const totalDueAmount = initialFeesAmount + (pendingSharesValue * 100);
+  const totalProgress = paidShareCapital + savingsBalance;
 
   if (showLoanError) {
     return <LoanErrorState onBack={() => setShowLoanError(false)} />;
@@ -151,7 +152,7 @@ export function DashboardHome() {
       </aside>
 
       {/* Main content — bottom padding on small screens clears the fixed mobile tab bar */}
-      <div className="flex flex-1 flex-col max-lg:pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
+      <div className="flex flex-1 min-w-0 flex-col max-lg:pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
         {/* Top bar */}
         {activeTab !== "profile" && (
           <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-card shrink-0">
@@ -175,9 +176,9 @@ export function DashboardHome() {
 
         {/* Tab content */}
         {activeTab === "home" && (
-          <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 p-6 lg:max-w-6xl lg:p-8">
+          <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 sm:space-y-6 p-4 sm:p-6 lg:max-w-6xl lg:p-8 overflow-hidden">
             {/* Membership status — same layout as before, full width on web */}
-            <div className="relative w-full overflow-hidden rounded-2xl bg-[#4b6bfb] bg-gradient-to-br from-[#4b6bfb] to-[#6b4bfb] p-6 text-white sm:p-8">
+            <div className="relative w-full overflow-hidden rounded-2xl bg-[#4b6bfb] bg-gradient-to-br from-[#4b6bfb] to-[#6b4bfb] p-5 sm:p-8 text-white">
               <div className="absolute right-0 top-0 h-64 w-64 translate-x-1/4 -translate-y-1/2 rounded-full bg-white/10" />
               <div className="absolute bottom-0 right-0 h-40 w-40 translate-x-1/2 translate-y-1/3 rounded-full bg-white/5" />
 
@@ -188,14 +189,14 @@ export function DashboardHome() {
                 </div>
 
                 <div>
-                  <h2 className="mb-1 text-2xl font-bold tracking-tight">
+                  <h2 className="mb-1 text-xl sm:text-2xl font-bold tracking-tight break-words">
                     {memberClassification === "Regular" 
                       ? "Welcome to TAM-AN BMPC!"
                       : applicationStatus === "approved" 
                       ? "Application Approved"
                       : applicationStatus === "rejected"
                       ? "Application Rejected"
-                      : paidShareCapital >= 5000 
+                      : totalProgress >= 5000 
                       ? "Pending Bookkeeper Classification" 
                       : "Awaiting Approval"}
                   </h2>
@@ -206,50 +207,50 @@ export function DashboardHome() {
                       ? "Your application form is now approved, waiting for bookkeeper to classify you as a regular member."
                       : applicationStatus === "rejected"
                       ? "Your application was rejected. Please contact support."
-                      : paidShareCapital >= 5000
-                      ? "You have paid the minimum share capital. Your account is being verified for Regular Membership."
+                      : totalProgress >= 5000
+                      ? "You have met the ₱5,000 deposit requirement. Your account is being verified for Regular Membership."
                       : "Your application is with the Bookkeeper for classification."}
                   </p>
                 </div>
 
                 <div className="pt-2">
                   <div className="mb-2 flex items-center justify-between text-xs">
-                    <span>Share Capital Progress</span>
-                    <span className="font-medium">₱{paidShareCapital.toLocaleString()} / ₱5,000</span>
+                    <span>Regular Member Progress</span>
+                    <span className="font-medium">₱{totalProgress.toLocaleString()} / ₱5,000</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/20">
                     <div
                       className="h-full rounded-full bg-white transition-all duration-500"
-                      style={{ width: `${Math.min(100, (paidShareCapital / 5000) * 100)}%` }}
+                      style={{ width: `${Math.min(100, (totalProgress / 5000) * 100)}%` }}
                     />
                   </div>
-                  {paidShareCapital < 5000 && (
+                  {totalProgress < 5000 && (
                     <p className="mt-2 text-right text-[10px] opacity-70">
-                      Pay ₱{(5000 - paidShareCapital).toLocaleString()} more to unlock Regular Member status.
+                      Deposit ₱{(5000 - totalProgress).toLocaleString()} more to unlock Regular Member status.
                     </p>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Payment due — unchanged style, full width */}
+            {/* Payment due — fully responsive stacking */}
             {!hasPaidInitialDue && (
-              <div className="flex w-full items-center justify-between gap-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-5 sm:p-6">
+              <div className="flex w-full flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-4 sm:p-6">
                 <div className="min-w-0">
                   <h3 className="flex items-center gap-2 font-semibold text-destructive">
                     <AlertCircle className="h-5 w-5 shrink-0" />
                     Payment Due Today
                   </h3>
-                  <p className="mt-1 text-sm text-foreground">
+                  <p className="mt-1 text-xs sm:text-sm text-foreground break-words">
                     Initial Fees + {pendingSharesValue} Share Capital
                   </p>
                 </div>
-                <div className="shrink-0 text-right">
-                  <p className="text-2xl font-black tracking-tight text-destructive">₱{totalDueAmount.toLocaleString()}</p>
+                <div className="shrink-0 flex items-center justify-between sm:block sm:text-right w-full sm:w-auto border-t border-destructive/10 sm:border-0 pt-3 sm:pt-0">
+                  <p className="text-lg sm:text-2xl font-black tracking-tight text-destructive">₱{totalDueAmount.toLocaleString()}</p>
                   <button
                     type="button"
                     onClick={() => setShowPaymentFlow(true)}
-                    className="mt-2 rounded-full bg-destructive px-5 py-2 text-xs font-bold text-destructive-foreground transition-colors hover:bg-destructive/90"
+                    className="mt-0 sm:mt-2 rounded-full bg-destructive px-5 py-2 text-xs font-bold text-destructive-foreground transition-colors hover:bg-destructive/90 shrink-0"
                   >
                     Pay Now
                   </button>
@@ -258,10 +259,10 @@ export function DashboardHome() {
             )}
 
             {/* Savings + credit: side by side on large screens */}
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 
               {/* Savings Deposit Card */}
-              <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-5">
+              <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-4 sm:p-5">
                 <div>
                   <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-[#1e40af]">Savings Deposit</p>
                   <p className="text-3xl font-extrabold tracking-tight text-foreground">
@@ -278,7 +279,7 @@ export function DashboardHome() {
               </div>
 
               {/* Credit Limit Card */}
-              <div className="rounded-2xl border border-border bg-card p-5">
+              <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
                 <div className="mb-3 flex items-center gap-2 text-muted-foreground">
                   <CreditCard className="h-4 w-4" />
                   <p className="text-sm">Pre-approved Credit Limit</p>
@@ -289,8 +290,8 @@ export function DashboardHome() {
             </div>
 
             {/* Steps Card */}
-            <div className="border border-border rounded-2xl bg-card p-6 space-y-5">
-              <h2 className="text-lg font-bold text-foreground">Apply in 4 easy steps</h2>
+            <div className="border border-border rounded-2xl bg-card p-4 sm:p-6 space-y-4 sm:space-y-5">
+              <h2 className="text-base sm:text-lg font-bold text-foreground">Apply in 4 easy steps</h2>
               <ol className="space-y-4">
                 <li className="flex items-center gap-3 text-muted-foreground line-through opacity-70">
                   <span className="w-6 h-6 rounded-full bg-brand text-brand-foreground text-xs font-bold flex items-center justify-center shrink-0">
@@ -320,65 +321,65 @@ export function DashboardHome() {
               <Button variant="outline" className="rounded-full gap-2 mt-2 h-9 text-sm" size="sm">
                 <BookOpen className="w-4 h-4" />
                 Read the FAQ
-                <ChevronRight className="w-3 h-3" />
+                <ChevronRight className="w-3 h-3 ml-1" />
               </Button>
             </div>
 
             {/* Action Cards */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {/* Pay membership fee */}
               <div 
-                className="border border-border rounded-xl bg-card p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="border border-border rounded-xl bg-card p-3 sm:p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
                 onClick={() => setShowPaymentFlow(true)}
               >
-                <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand">
+                <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand shrink-0">
                   <QrCode className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-foreground">Pay membership fee</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">via GCash QR</p>
+                  <h3 className="font-bold text-xs sm:text-sm text-foreground">Pay membership fee</h3>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">via GCash QR</p>
                 </div>
               </div>
 
               {/* Apply for loan */}
               <div 
-                className="border border-border rounded-xl bg-card p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="border border-border rounded-xl bg-card p-3 sm:p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
                 onClick={() => setShowLoanError(true)}
               >
-                 <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand">
+                 <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand shrink-0">
                   <CreditCard className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-foreground">Apply for loan</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">Regular members only</p>
+                  <h3 className="font-bold text-xs sm:text-sm text-foreground">Apply for loan</h3>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">Regular members only</p>
                 </div>
               </div>
 
               {/* Deposit to savings */}
               <div 
-                className="border border-border rounded-xl bg-card p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="border border-border rounded-xl bg-card p-3 sm:p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
                 onClick={() => setShowSavingsFlow(true)}
               >
-                <div className="w-8 h-8 rounded-full bg-[#dcfce7] flex items-center justify-center text-[#16a34a]">
+                <div className="w-8 h-8 rounded-full bg-[#dcfce7] flex items-center justify-center text-[#16a34a] shrink-0">
                   <ArrowDown className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-foreground">Deposit savings</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">Add to balance</p>
+                  <h3 className="font-bold text-xs sm:text-sm text-foreground">Deposit savings</h3>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">Add to balance</p>
                 </div>
               </div>
 
               {/* Withdraw savings */}
               <div 
-                className="border border-border rounded-xl bg-card p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="border border-border rounded-xl bg-card p-3 sm:p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
                 onClick={() => alert("Withdrawal feature requires Bookkeeper clearance.")}
               >
-                <div className="w-8 h-8 rounded-full bg-[#fce7f3] flex items-center justify-center text-[#db2777]">
+                <div className="w-8 h-8 rounded-full bg-[#fce7f3] flex items-center justify-center text-[#db2777] shrink-0">
                   <ArrowUp className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-foreground">Withdraw</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">Cash out funds</p>
+                  <h3 className="font-bold text-xs sm:text-sm text-foreground">Withdraw</h3>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">Cash out funds</p>
                 </div>
               </div>
             </div>

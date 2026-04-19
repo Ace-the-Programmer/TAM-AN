@@ -17,29 +17,29 @@ interface Props {
 export function StepPersonalDetails({ onNext }: Props) {
   return (
     <div className="flex flex-col h-full">
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold text-foreground">Membership Application</h1>
+      <div className="mb-4 sm:mb-6 text-center">
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Membership Application</h1>
         <p className="text-muted-foreground text-sm mt-1 mb-6">Please provide your personal details.</p>
         <FormProgressTracker currentStep={1} />
       </div>
 
       <div className="flex-1 overflow-y-auto pr-1 -mr-1 space-y-4 pb-4">
-        <div className="grid grid-cols-2 gap-4">
-          <div className="col-span-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="sm:col-span-2">
             <Label htmlFor="branch">Branch Name</Label>
             <Input id="branch" defaultValue="Banaue Branch" readOnly className="mt-1.5 bg-muted" />
           </div>
           <div>
             <Label htmlFor="lastName">Last Name</Label>
-            <Input id="lastName" placeholder="Dela Cruz" className="mt-1.5" />
+            <Input id="lastName" placeholder="Enter last name" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="firstName">First Name</Label>
-            <Input id="firstName" placeholder="Juan" className="mt-1.5" />
+            <Input id="firstName" placeholder="Enter first name" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="middleName">Middle Name</Label>
-            <Input id="middleName" placeholder="Santos" className="mt-1.5" />
+            <Input id="middleName" placeholder="Enter middle name" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="sex">Sex</Label>
@@ -55,7 +55,7 @@ export function StepPersonalDetails({ onNext }: Props) {
           </div>
           <div>
             <Label htmlFor="birthPlace">Birth Place</Label>
-            <Input id="birthPlace" placeholder="Banaue, Ifugao" className="mt-1.5" />
+            <Input id="birthPlace" placeholder="Enter birth place" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="birthDate">Birth Date</Label>
@@ -81,27 +81,27 @@ export function StepPersonalDetails({ onNext }: Props) {
           </div>
           <div>
             <Label htmlFor="phone">Phone Number</Label>
-            <Input id="phone" placeholder="+63 9XX XXX XXXX" className="mt-1.5" />
+            <Input id="phone" placeholder="9XX-XXX-XXXX" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" placeholder="juan@email.com" className="mt-1.5" />
+            <Input id="email" type="email" placeholder="Enter email address" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="occupation">Occupation</Label>
-            <Input id="occupation" placeholder="Farmer" className="mt-1.5" />
+            <Input id="occupation" placeholder="Enter occupation" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="annualIncome">Annual Income</Label>
-            <Input id="annualIncome" placeholder="₱120,000" className="mt-1.5" />
+            <Input id="annualIncome" placeholder="Enter annual income" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="dependents">No. of Dependents</Label>
-            <Input id="dependents" type="number" placeholder="2" className="mt-1.5" />
+            <Input id="dependents" type="number" placeholder="Enter number" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="religion">Religion</Label>
-            <Input id="religion" placeholder="Catholic" className="mt-1.5" />
+            <Input id="religion" placeholder="Enter religion" className="mt-1.5" />
           </div>
           <div>
             <Label htmlFor="tin">TIN</Label>

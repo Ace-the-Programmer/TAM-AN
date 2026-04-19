@@ -16,20 +16,20 @@ export function DashboardSavingsDepositFlow({
   onSuccess: (amount: number) => void 
 }) {
   const [step, setStep] = useState<Step>("amount");
-  const [amount, setAmount] = useState<number>(500);
+  const [amount, setAmount] = useState<number | "">(0);
 
   const formattedAmount = new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP",
-  }).format(amount);
+  }).format(Number(amount) || 0);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center p-6">
-      <div className="w-full max-w-lg flex-1 flex flex-col relative pb-24">
+    <div className="min-h-[100dvh] bg-background flex flex-col items-center p-4 sm:p-6">
+      <div className="w-full max-w-lg flex-1 flex flex-col relative pb-2 sm:pb-4">
         {step !== "success" && (
           <button
             onClick={step === "scan" ? () => setStep("amount") : onBack}
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4 sm:mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Cancel
@@ -38,13 +38,13 @@ export function DashboardSavingsDepositFlow({
 
         {/* --- STEP 1: AMOUNT --- */}
         {step === "amount" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <h1 className="text-3xl font-extrabold text-foreground mb-1">Make a Deposit</h1>
-            <p className="text-muted-foreground mb-6">Deposit funds directly into your personal savings account.</p>
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col flex-1 w-full">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-1">Make a Deposit</h1>
+            <p className="text-muted-foreground mb-4 sm:mb-6">Deposit funds directly into your personal savings account.</p>
 
-            <div className="space-y-6">
+            <div className="space-y-3 sm:space-y-6">
 
-              <div className="border border-border rounded-xl p-5 bg-card space-y-4 shadow-sm">
+              <div className="border border-border rounded-xl p-4 sm:p-5 bg-card space-y-3 sm:space-y-4 shadow-sm">
                  <div>
                    <h2 className="font-semibold text-foreground mb-1">Deposit Amount</h2>
                    <p className="text-xs text-muted-foreground">
@@ -58,6 +58,10 @@ export function DashboardSavingsDepositFlow({
                       min={0}
                       value={amount}
                       onChange={(e) => {
+                         if (e.target.value === "") {
+                           setAmount("");
+                           return;
+                         }
                          const val = Number(e.target.value);
                          setAmount(val < 0 ? 0 : val);
                       }}
@@ -65,21 +69,21 @@ export function DashboardSavingsDepositFlow({
                     />
                  </div>
                  
-                 <div className="flex justify-between items-center pt-4 border-t border-border mt-4">
+                 <div className="flex justify-between items-center pt-3 sm:pt-4 border-t border-border mt-3 sm:mt-4">
                    <span className="text-lg font-bold text-foreground">Total Deposit</span>
-                   <span className="text-2xl font-extrabold text-[#16a34a] tracking-tight">₱{amount.toLocaleString()}</span>
+                   <span className="text-2xl font-extrabold text-[#16a34a] tracking-tight">₱{(Number(amount) || 0).toLocaleString()}</span>
                  </div>
               </div>
             </div>
 
-            <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none flex justify-center z-10">
-              <div className="w-full max-w-lg pointer-events-auto">
+            <div className="mt-auto pt-3 sm:pt-4 sm:pt-8 w-full flex justify-center">
+              <div className="w-full max-w-lg w-full mx-auto">
                 <Button
                   disabled={amount <= 0}
-                  className="w-full h-14 rounded-full text-base font-bold bg-[#16a34a] hover:bg-[#15803d] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-green-500/20"
+                  className="w-full h-12 sm:h-14 rounded-full text-sm sm:text-base font-bold bg-[#16a34a] hover:bg-[#15803d] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-green-500/20"
                   onClick={() => setStep("scan")}
                 >
-                  Generate QR Code (₱{amount.toLocaleString()})
+                  Generate QR Code (₱{(Number(amount) || 0).toLocaleString()})
                 </Button>
               </div>
             </div>
@@ -88,21 +92,21 @@ export function DashboardSavingsDepositFlow({
 
         {/* --- STEP 2: SCAN --- */}
         {step === "scan" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col items-center">
-            <div className="text-center mb-8">
-              <h1 className="text-3xl font-extrabold text-foreground mb-1">Scan to Pay</h1>
-              <p className="text-muted-foreground">Open your GCash app and scan the QR below.</p>
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col items-center flex-1 w-full">
+            <div className="text-center mb-3 sm:mb-6">
+              <h1 className="text-xl sm:text-3xl font-extrabold text-foreground mb-1">Scan to Pay</h1>
+              <p className="text-[13px] sm:text-base text-muted-foreground">Open your GCash app and scan the QR below.</p>
             </div>
 
-            <div className="border border-border rounded-3xl bg-card p-6 w-full max-w-sm shadow-sm relative overflow-hidden flex flex-col items-center">
-              <div className="w-full flex justify-between items-center mb-6">
+            <div className="border border-border rounded-3xl bg-card p-3 sm:p-6 w-full max-w-sm shadow-sm relative overflow-hidden flex flex-col items-center">
+              <div className="w-full flex justify-between items-center mb-3 sm:mb-6">
                 <img src={logo} alt="Logo" className="h-4 w-auto" />
                 <span className="text-xs font-bold text-muted-foreground tracking-wider">GCASH QR</span>
               </div>
 
               {/* QR Image Placeholder (Mock) */}
-              <div className="w-64 h-64 bg-black rounded-lg p-2 mb-6 flex flex-wrap gap-1 items-center justify-center relative shadow-inner">
-                 <div className="absolute inset-0 bg-white m-1 rounded flex">
+              <div className="w-36 h-36 sm:w-64 sm:h-64 bg-black rounded-lg p-2 mb-3 sm:mb-6 flex flex-wrap gap-1 items-center justify-center relative shadow-inner shrink-0">
+                 <div className="absolute inset-0 bg-white m-1 rounded flex shrink-0">
                    {/* Mock checkerboard pattern for QR visual */}
                    <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                       <pattern id="qr" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
@@ -129,27 +133,27 @@ export function DashboardSavingsDepositFlow({
               <div className="text-center space-y-1">
                 <p className="text-sm text-muted-foreground">Pay to</p>
                 <p className="font-bold text-foreground">TAM-AN BANAUE MPC</p>
-                <p className="text-3xl font-extrabold text-[#4b6bfb] mt-2 mb-1">
+                <p className="text-xl sm:text-3xl font-extrabold text-[#4b6bfb] mt-1 mb-1">
                   {formattedAmount}
                 </p>
-                <p className="text-xs text-muted-foreground mt-2 font-mono">Ref: MF-2026-0118</p>
+                <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 font-mono">Ref: MF-2026-0118</p>
               </div>
             </div>
 
-            <button className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mt-6">
+            <button className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-foreground mt-3 sm:mt-6">
               <Copy className="w-4 h-4" />
               Copy reference
             </button>
 
-            <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent flex flex-col items-center">
-              <div className="w-full max-w-lg pointer-events-auto text-center">
+            <div className="mt-auto pt-2 sm:pt-8 w-full flex flex-col items-center">
+              <div className="w-full max-w-lg w-full mx-auto text-center animate-in fade-in duration-500">
                 <Button
-                  className="w-full h-14 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white shadow-lg shadow-blue-500/20 mb-3"
+                  className="w-full h-11 sm:h-14 rounded-full text-sm sm:text-base font-bold bg-[#16a34a] hover:bg-[#15803d] text-white shadow-lg shadow-green-500/20 mb-2 sm:mb-3"
                   onClick={() => setStep("success")}
                 >
                   I've Paid — Generate Receipt
                 </Button>
-                <p className="text-xs text-muted-foreground pb-2">
+                <p className="text-[10px] sm:text-xs text-muted-foreground pb-1 sm:pb-2 leading-tight px-4">
                   Receipt will only be issued after payment is verified by the Cashier.
                 </p>
               </div>
@@ -159,32 +163,32 @@ export function DashboardSavingsDepositFlow({
 
         {/* --- STEP 3: SUCCESS --- */}
         {step === "success" && (
-          <div className="animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center pt-8">
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-500 mb-6">
-              <Check className="w-8 h-8" strokeWidth={3} />
+          <div className="animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center pt-8 flex-1 w-full">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-500 mb-4 sm:mb-6 shrink-0">
+              <Check className="w-6 h-6 sm:w-8 sm:h-8" strokeWidth={3} />
             </div>
             
-            <div className="text-center mb-8">
-              <h1 className="text-2xl font-extrabold text-foreground mb-1">Payment Successful</h1>
-              <p className="text-muted-foreground">Your e-receipt has been generated.</p>
+            <div className="text-center mb-6 sm:mb-8 shrink-0">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-foreground mb-1">Payment Successful</h1>
+              <p className="text-sm sm:text-base text-muted-foreground">Your e-receipt has been generated.</p>
             </div>
 
-            <div className="border border-border rounded-2xl bg-card p-6 w-full max-w-sm shadow-sm relative">
-              <div className="flex justify-between items-center mb-6 pb-6 border-b border-border/50">
+            <div className="border border-border rounded-2xl bg-card p-4 sm:p-6 w-full max-w-sm shadow-sm relative min-h-0 overflow-y-auto">
+              <div className="flex justify-between items-center mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-border/50">
                 <img src={logo} alt="TAM-AN BMPC" className="h-5 w-auto" />
-                <span className="text-[10px] uppercase font-bold text-[#4b6bfb] bg-blue-50 px-2.5 py-1 rounded-full tracking-wider">
+                <span className="text-[10px] uppercase font-bold text-[#16a34a] bg-green-50 px-2.5 py-1 rounded-full tracking-wider">
                   PAID
                 </span>
               </div>
 
-              <div className="mb-6">
+              <div className="mb-4 sm:mb-6">
                 <p className="text-xs text-muted-foreground mb-1">Amount Paid</p>
-                <p className="text-3xl font-extrabold text-foreground">
+                <p className="text-2xl sm:text-3xl font-extrabold text-foreground">
                   {formattedAmount}
                 </p>
               </div>
 
-              <div className="space-y-3 pt-2 text-sm">
+              <div className="space-y-2 sm:space-y-3 pt-1 sm:pt-2 text-[13px] sm:text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Transaction ID</span>
                   <span className="font-medium text-foreground">TXN-34660667</span>
@@ -195,7 +199,7 @@ export function DashboardSavingsDepositFlow({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Payment for</span>
-                  <span className="font-medium text-foreground">Pay Membership Fee</span>
+                  <span className="font-medium text-foreground">Savings Deposit</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Date & Time</span>
@@ -220,23 +224,23 @@ export function DashboardSavingsDepositFlow({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mt-8 pt-6 border-t border-border/50">
-                <Button variant="outline" className="rounded-full gap-2 font-semibold">
-                  <Download className="w-4 h-4" />
+              <div className="grid grid-cols-2 gap-3 mt-4 sm:mt-8 pt-4 sm:pt-6 border-t border-border/50">
+                <Button variant="outline" className="rounded-full gap-2 font-semibold text-xs sm:text-sm h-9 sm:h-10">
+                  <Download className="w-3 h-3 sm:w-4 sm:h-4" />
                   Save
                 </Button>
-                <Button variant="outline" className="rounded-full gap-2 font-semibold">
-                  <Share2 className="w-4 h-4" />
+                <Button variant="outline" className="rounded-full gap-2 font-semibold text-xs sm:text-sm h-9 sm:h-10">
+                  <Share2 className="w-3 h-3 sm:w-4 sm:h-4" />
                   Share
                 </Button>
               </div>
             </div>
 
-            <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent flex justify-center">
-              <div className="w-full max-w-lg pointer-events-auto">
+            <div className="mt-auto pt-4 sm:pt-8 w-full flex justify-center shrink-0">
+              <div className="w-full max-w-lg w-full mx-auto animate-in fade-in duration-500">
                 <Button
-                  className="w-full h-14 rounded-full text-base font-bold bg-[#16a34a] hover:bg-[#15803d] text-white shadow-lg shadow-green-500/20"
-                  onClick={() => onSuccess(amount)}
+                  className="w-full h-12 sm:h-14 rounded-full text-sm sm:text-base font-bold bg-[#16a34a] hover:bg-[#15803d] text-white shadow-lg shadow-green-500/20"
+                  onClick={() => onSuccess(Number(amount) || 0)}
                 >
                   Done
                 </Button>
@@ -248,3 +252,6 @@ export function DashboardSavingsDepositFlow({
     </div>
   );
 }
+
+
+
