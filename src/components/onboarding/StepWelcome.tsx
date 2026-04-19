@@ -16,10 +16,10 @@ export function StepWelcome({ onLogin, onSignUp }: Props) {
 
       <div className="w-full flex flex-col gap-3 mt-4">
         <Button variant="brand" size="xl" className="w-full rounded-full" onClick={onLogin}>
-          Log in to your account
+          Log in
         </Button>
         <Button variant="outline" size="xl" className="w-full rounded-full" onClick={onSignUp}>
-          Create an Account
+          Sign up
         </Button>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { useNavigate } from "@tanstack/react-router";
 
@@ -26,16 +27,47 @@ export function StepLogin({ onBack }: Props) {
   const [adminOtp, setAdminOtp] = useState("");
   const [adminPin, setAdminPin] = useState("");
 
+  const [memberAttempts, setMemberAttempts] = useState(0);
+  const [adminAttempts, setAdminAttempts] = useState(0);
+  const [isResettingPasscode, setIsResettingPasscode] = useState(false);
+  const MAX_ATTEMPTS = 3;
+
   const otpInputRef = useRef<HTMLInputElement>(null);
   const passcodeRef = useRef<HTMLInputElement>(null);
 
   const handleMemberComplete = () => {
+    if (isResettingPasscode) {
+      toast.success("Passcode updated successfully! You can now log in.");
+      setIsResettingPasscode(false);
+      setPhase("identifier");
+      setPhone("");
+      setMemberPin("");
+      setMemberOtp("");
+      return;
+    }
+    if (memberPin !== "1234") {
+      const newAttempts = memberAttempts + 1;
+      setMemberAttempts(newAttempts);
+      setMemberPin("");
+      return;
+    }
     navigate({ to: "/dashboard" });
   };
 
   const handleAdminComplete = () => {
+    if (isResettingPasscode) {
+      toast.success("Passcode updated successfully! You can now log in.");
+      setIsResettingPasscode(false);
+      setPhase("identifier");
+      setEmail("");
+      setAdminPin("");
+      setAdminOtp("");
+      return;
+    }
     if (adminPin !== "1234") {
-      alert("Invalid passcode");
+      const newAttempts = adminAttempts + 1;
+      setAdminAttempts(newAttempts);
+      setAdminPin("");
       return;
     }
 
@@ -53,7 +85,7 @@ export function StepLogin({ onBack }: Props) {
       // @ts-ignore - dynamic route based on mock auth
       navigate({ to: targetRoute });
     } else {
-      alert("Admin account not found");
+      toast.error("Admin account not found");
     }
   };
 
@@ -65,7 +97,7 @@ export function StepLogin({ onBack }: Props) {
           {/* We do NOT include the logo because OnboardingFlow already renders it above us */}
           <div className="flex-1 flex flex-col items-center mt-4">
             <h1 className="text-[22px] font-bold text-slate-900 mb-1">Enter your mobile number</h1>
-            <p className="text-[15px] text-slate-500 mb-8">Log in or create your member account</p>
+            <p className="text-[15px] text-slate-500 mb-8">Log in to your member account</p>
 
             <div className="flex items-center gap-2.5 w-full mb-8">
               <div className="h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center text-slate-700 font-medium shrink-0">
@@ -73,9 +105,21 @@ export function StepLogin({ onBack }: Props) {
               </div>
               <Input
                 type="tel"
-                placeholder="9XX XXX XXXX"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                placeholder="9XX-XXX-XXXX"
+                value={
+                  phone.length > 6
+                    ? `${phone.slice(0, 3)}-${phone.slice(3, 6)}-${phone.slice(6)}`
+                    : phone.length > 3
+                    ? `${phone.slice(0, 3)}-${phone.slice(3)}`
+                    : phone
+                }
+                onChange={(e) => {
+                  let val = e.target.value.replace(/\D/g, '');
+                  if (val.length > 0 && val[0] !== '9') {
+                    val = val.replace(/^[^9]+/, '');
+                  }
+                  setPhone(val.slice(0, 10));
+                }}
                 className="h-[46px] rounded-xl flex-1 border-blue-400 focus-visible:ring-blue-400 shadow-sm text-base"
               />
             </div>
@@ -114,14 +158,21 @@ export function StepLogin({ onBack }: Props) {
     if (phase === "otp") {
       return (
         <div className="flex flex-col h-full bg-white px-2 relative">
-          <button onClick={() => setPhase("identifier")} className="absolute -top-12 left-0 p-2 text-slate-800 hover:text-black transition-colors">
+          <button onClick={() => {
+            setPhase("identifier");
+            setIsResettingPasscode(false);
+          }} className="absolute -top-12 left-0 p-2 text-slate-800 hover:text-black transition-colors">
             <ChevronLeft className="w-5 h-5" strokeWidth={2.5} />
           </button>
 
           <div className="flex-1 flex flex-col items-center mt-2">
-            <h1 className="text-[22px] font-bold text-slate-900 mb-2">Verify your mobile number</h1>
+            <h1 className="text-[22px] font-bold text-slate-900 mb-2">
+              {isResettingPasscode ? "Reset your Passcode" : "Verify your mobile number"}
+            </h1>
             <p className="text-[14px] text-slate-500 mb-8 text-center px-4">
-              Enter the code from the SMS we've sent to +63{phone}
+              {isResettingPasscode 
+                ? `Enter the reset OTP sent to +63${phone}` 
+                : `Enter the code from the SMS we've sent to +63${phone}`}
             </p>
 
             <div
@@ -173,9 +224,11 @@ export function StepLogin({ onBack }: Props) {
           </button>
 
           <div className="flex-1 flex flex-col items-center mt-4">
-            <h1 className="text-[22px] font-bold text-slate-900 mb-2">Enter your Passcode</h1>
+            <h1 className="text-[22px] font-bold text-slate-900 mb-2">
+              {isResettingPasscode ? "Create New Passcode" : "Enter your Passcode"}
+            </h1>
             <p className="text-[15px] text-slate-500 mb-10 text-center px-4">
-              Enter a 4-digit passcode to secure your account.
+              {isResettingPasscode ? "Enter your new 4-digit passcode." : "Enter a 4-digit passcode to secure your account."}
             </p>
 
             <div
@@ -206,17 +259,45 @@ export function StepLogin({ onBack }: Props) {
               onChange={(e) => setMemberPin(e.target.value.replace(/\D/g, '').substring(0, 4))}
               className="opacity-0 absolute inset-x-0 top-32 w-full h-24 cursor-text z-10"
               autoFocus
+              disabled={memberAttempts >= MAX_ATTEMPTS}
             />
+
+            {memberAttempts > 0 && memberAttempts < MAX_ATTEMPTS && (
+              <p className="text-red-500 text-sm mb-4 font-medium">
+                Invalid passcode. {MAX_ATTEMPTS - memberAttempts} attempt{MAX_ATTEMPTS - memberAttempts !== 1 ? 's' : ''} remaining.
+              </p>
+            )}
+            {memberAttempts >= MAX_ATTEMPTS && (
+              <p className="text-red-500 text-sm mb-4 font-medium">
+                Account locked due to too many failed attempts.
+              </p>
+            )}
 
             <Button
               variant="brand"
               size="xl"
               className="w-full rounded-full"
               onClick={handleMemberComplete}
-              disabled={memberPin.length < 4}
+              disabled={memberPin.length < 4 || memberAttempts >= MAX_ATTEMPTS}
             >
               Continue
             </Button>
+
+            {!isResettingPasscode && (
+              <button
+                className="mt-6 text-sm text-slate-400 hover:text-slate-600 underline underline-offset-4 transition-colors"
+                onClick={() => {
+                  toast.success(`A reset OTP has been sent to +63 ${phone}. Please check your messages.`);
+                  setMemberAttempts(0);
+                  setMemberPin("");
+                  setMemberOtp("");
+                  setIsResettingPasscode(true);
+                  setPhase("otp");
+                }}
+              >
+                Forgot Passcode?
+              </button>
+            )}
           </div>
         </div>
       );
@@ -230,12 +311,12 @@ export function StepLogin({ onBack }: Props) {
         <div className="flex flex-col h-full bg-white px-2">
           <div className="flex-1 flex flex-col items-center mt-4">
             <h1 className="text-[22px] font-bold text-slate-900 mb-1">Enter your email address</h1>
-            <p className="text-[15px] text-slate-500 mb-8">Log in or create your admin account</p>
+            <p className="text-[15px] text-slate-500 mb-8">Log in to your admin account</p>
 
             <div className="w-full mb-8">
               <Input
                 type="email"
-                placeholder="admin@tamanbmpc.com"
+                placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-[46px] rounded-xl border-blue-400 focus-visible:ring-blue-400 shadow-sm text-base w-full"
@@ -246,7 +327,21 @@ export function StepLogin({ onBack }: Props) {
               variant="brand"
               size="xl"
               className="w-full rounded-full"
-              onClick={() => setPhase("otp")}
+              onClick={() => {
+                const validEmails = [
+                  "bookkeeper@gmail.com",
+                  "loanofficer@gmail.com",
+                  "cashier@gmail.com",
+                  "sao@gmail.com",
+                  "branchmanager@gmail.com"
+                ];
+                
+                if (validEmails.includes(email.toLowerCase())) {
+                  setPhase("otp");
+                } else {
+                  toast.error("Admin account not found. Please enter a valid admin email.");
+                }
+              }}
               disabled={!email.includes('@')}
             >
               Continue
@@ -276,14 +371,21 @@ export function StepLogin({ onBack }: Props) {
     if (phase === "otp") {
       return (
         <div className="flex flex-col h-full bg-white px-2 relative">
-          <button onClick={() => setPhase("identifier")} className="absolute -top-12 left-0 p-2 text-slate-800 hover:text-black transition-colors">
+          <button onClick={() => {
+            setPhase("identifier");
+            setIsResettingPasscode(false);
+          }} className="absolute -top-12 left-0 p-2 text-slate-800 hover:text-black transition-colors">
             <ChevronLeft className="w-5 h-5" strokeWidth={2.5} />
           </button>
 
           <div className="flex-1 flex flex-col items-center mt-2">
-            <h1 className="text-[22px] font-bold text-slate-900 mb-2">Verify your email address</h1>
+            <h1 className="text-[22px] font-bold text-slate-900 mb-2">
+              {isResettingPasscode ? "Reset your Passcode" : "Verify your email address"}
+            </h1>
             <p className="text-[14px] text-slate-500 mb-8 text-center px-4">
-              Enter the code from the email we've sent to {email}
+              {isResettingPasscode
+                ? `Enter the reset OTP sent to ${email}`
+                : `Enter the code from the email we've sent to ${email}`}
             </p>
 
             <div
@@ -335,9 +437,11 @@ export function StepLogin({ onBack }: Props) {
           </button>
 
           <div className="flex-1 flex flex-col items-center mt-4">
-            <h1 className="text-[22px] font-bold text-slate-900 mb-2">Enter your Passcode</h1>
+            <h1 className="text-[22px] font-bold text-slate-900 mb-2">
+              {isResettingPasscode ? "Create New Passcode" : "Enter your Passcode"}
+            </h1>
             <p className="text-[15px] text-slate-500 mb-10 text-center px-4">
-              Enter a 4-digit passcode to secure your account.
+              {isResettingPasscode ? "Enter your new 4-digit passcode." : "Enter a 4-digit passcode to secure your account."}
             </p>
 
             <div
@@ -368,17 +472,45 @@ export function StepLogin({ onBack }: Props) {
               onChange={(e) => setAdminPin(e.target.value.replace(/\D/g, '').substring(0, 4))}
               className="opacity-0 absolute inset-x-0 top-32 w-full h-24 cursor-text z-10"
               autoFocus
+              disabled={adminAttempts >= MAX_ATTEMPTS}
             />
+
+            {adminAttempts > 0 && adminAttempts < MAX_ATTEMPTS && (
+              <p className="text-red-500 text-sm mb-4 font-medium">
+                Invalid passcode. {MAX_ATTEMPTS - adminAttempts} attempt{MAX_ATTEMPTS - adminAttempts !== 1 ? 's' : ''} remaining.
+              </p>
+            )}
+            {adminAttempts >= MAX_ATTEMPTS && (
+              <p className="text-red-500 text-sm mb-4 font-medium">
+                Account locked due to too many failed attempts.
+              </p>
+            )}
 
             <Button
               variant="brand"
               size="xl"
               className="w-full rounded-full"
               onClick={handleAdminComplete}
-              disabled={adminPin.length < 4}
+              disabled={adminPin.length < 4 || adminAttempts >= MAX_ATTEMPTS}
             >
               Continue
             </Button>
+
+            {!isResettingPasscode && (
+              <button
+                className="mt-6 text-sm text-slate-400 hover:text-slate-600 underline underline-offset-4 transition-colors"
+                onClick={() => {
+                  toast.success(`A reset OTP has been sent to ${email}. Please check your inbox.`);
+                  setAdminAttempts(0);
+                  setAdminPin("");
+                  setAdminOtp("");
+                  setIsResettingPasscode(true);
+                  setPhase("otp");
+                }}
+              >
+                Forgot Passcode?
+              </button>
+            )}
           </div>
         </div>
       );

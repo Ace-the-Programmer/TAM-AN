@@ -25,18 +25,17 @@ export default function LoanOfficerDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   
-  const [validationQueue, setValidationQueue] = useState(() => {
-    const initial = [
-      { id: '1', name: 'Ace Cumbe', detail: 'Associate Member Application', time: '2026-04-19 14:30' },
-      { id: '2', name: 'Pedro Lim', detail: 'PMES completion check', time: '2026-04-17 10:02' },
-      { id: '3', name: 'Mark Villanueva', detail: 'Pre-approve credit limit', time: '2026-04-17 11:30' }
-    ];
-    // Force reset on mount for presentation/defense purposes
-    localStorage.setItem('validationQueue', JSON.stringify(initial));
-    return initial;
-  });
+  const initialQueue = [
+    { id: '1', name: 'Ace Cumbe', detail: 'Associate Member Application', time: '2026-04-19 14:30' },
+    { id: '2', name: 'Pedro Lim', detail: 'PMES completion check', time: '2026-04-17 10:02' },
+    { id: '3', name: 'Mark Villanueva', detail: 'Pre-approve credit limit', time: '2026-04-17 11:30' }
+  ];
+  const [validationQueue, setValidationQueue] = useState(initialQueue);
 
   useEffect(() => {
+    // Force reset on mount for presentation/defense purposes
+    localStorage.setItem('validationQueue', JSON.stringify(initialQueue));
+    setValidationQueue(initialQueue);
     const handleStorageChange = () => {
       const saved = localStorage.getItem('validationQueue');
       if (saved) {
