@@ -25,7 +25,7 @@ export default function BookkeeperDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [hasApprovedApp, setHasApprovedApp] = useState(false);
-  const [paidShareCapital, setPaidShareCapital] = useState(() => Number(localStorage.getItem('paidShareCapital') || '0'));
+  const [paidShareCapital, setPaidShareCapital] = useState(0);
 
   useEffect(() => {
     const checkStatus = () => {

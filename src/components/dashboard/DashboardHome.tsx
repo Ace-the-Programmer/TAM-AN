@@ -44,11 +44,11 @@ export function DashboardHome() {
   const [showLoanError, setShowLoanError] = useState(false);
   const [showPaymentFlow, setShowPaymentFlow] = useState(false);
   const [showSavingsFlow, setShowSavingsFlow] = useState(false);
-  const [paidShareCapital, setPaidShareCapital] = useState(() => Number(localStorage.getItem('paidShareCapital') || '0'));
+  const [paidShareCapital, setPaidShareCapital] = useState(0);
   const [savingsBalance, setSavingsBalance] = useState(0);
-  const [hasPaidInitialDue, setHasPaidInitialDue] = useState(() => localStorage.getItem('paidShareCapital') ? true : false);
-  const [applicationStatus, setApplicationStatus] = useState(() => localStorage.getItem("applicationStatus") || "awaiting");
-  const [memberClassification, setMemberClassification] = useState(() => localStorage.getItem('memberClassification') || "Associate");
+  const [hasPaidInitialDue, setHasPaidInitialDue] = useState(false);
+  const [applicationStatus, setApplicationStatus] = useState("awaiting");
+  const [memberClassification, setMemberClassification] = useState("Associate");
 
   React.useEffect(() => {
     // Reset on reload for presentation/defense purposes
@@ -81,11 +81,14 @@ export function DashboardHome() {
     };
   }, []);
 
-  // Read the data chosen during Onboarding Step Subscription
-  const [pendingSharesValue, setPendingSharesValue] = useState(() => {
+  const [pendingSharesValue, setPendingSharesValue] = useState(3);
+
+  React.useEffect(() => {
     const saved = localStorage.getItem("onboarding_share_payment");
-    return saved ? parseInt(saved, 10) : 3;
-  });
+    if (saved) {
+      setPendingSharesValue(parseInt(saved, 10));
+    }
+  }, []);
   
   const initialFeesAmount = 700;
   const totalDueAmount = initialFeesAmount + (pendingSharesValue * 100);

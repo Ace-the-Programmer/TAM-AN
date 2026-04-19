@@ -21,14 +21,15 @@ import { Badge } from "@/components/ui/badge";
 export default function SalesAccountOfficerDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
-  const [hasRegularMember, setHasRegularMember] = useState(() => localStorage.getItem('memberClassification') === 'Regular');
-  const [hasGrantedLimit, setHasGrantedLimit] = useState(() => localStorage.getItem('preApprovedLimit') !== null);
+  const [hasRegularMember, setHasRegularMember] = useState(false);
+  const [hasGrantedLimit, setHasGrantedLimit] = useState(false);
 
   React.useEffect(() => {
     const handleStorageChange = () => {
       setHasRegularMember(localStorage.getItem('memberClassification') === 'Regular');
       setHasGrantedLimit(localStorage.getItem('preApprovedLimit') !== null);
     };
+    handleStorageChange();
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 1000);
     return () => {
@@ -348,6 +349,7 @@ export default function SalesAccountOfficerDashboard() {
 
           </div>
           </div>
+          )}
         </div>
       </main>
     </div>
