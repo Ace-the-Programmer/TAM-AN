@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import logo from '@/assets/logo.png';
 import { 
   Home, 
@@ -11,6 +11,8 @@ import {
   Receipt,
   Coins,
   Bell, 
+  Menu,
+  X,
   UserCircle, 
   ChevronDown
 } from 'lucide-react';
@@ -20,41 +22,48 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function CashierDashboard() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-slate-50 flex font-sans">
       
-      {/* SIDEBAR */}
-      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col">
-        {/* Logo Area */}
-        <div className="h-20 flex items-center px-6 border-b border-transparent">
-          <img src={logo} alt="TAM-AN BMPC Logo" className="h-10 w-auto object-contain" />
-        </div>
+      {/* Mobile Sidebar Overlay */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden" 
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
 
-        {/* Sidebar Context Header */}
-        <div className="px-6 py-4">
-          <h2 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Cashier</h2>
-          <p className="text-xs text-slate-400 mt-1 leading-tight">Disburse funds & record transactions</p>
+      {/* SIDEBAR */}
+      <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col transform transition-transform duration-200 ease-in-out lg:relative lg:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        {/* Logo Area */}
+        <div className="h-20 flex items-center justify-between px-6 border-b border-slate-200">
+          <img src={logo} alt="TAM-AN BMPC Logo" className="h-10 w-auto object-contain" />
+          <button className="lg:hidden text-slate-500 hover:text-slate-700" onClick={() => setIsMobileMenuOpen(false)}>
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 px-4 py-2 space-y-1">
-          <a href="#" className="flex items-center gap-4 px-5 py-3.5 bg-blue-100/80 text-blue-600 rounded-2xl font-medium transition-colors">
+        <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 bg-blue-100 text-blue-600 rounded-xl font-medium transition-colors">
             <Home className="w-5 h-5" />
             Overview
           </a>
-          <a href="#" className="flex items-center gap-4 px-5 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-2xl font-medium transition-colors">
+          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <Send className="w-5 h-5" />
             Disbursements
           </a>
-          <a href="#" className="flex items-center gap-4 px-5 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-2xl font-medium transition-colors">
+          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <FileText className="w-5 h-5" />
             Transaction Logs
           </a>
-          <a href="#" className="flex items-center gap-4 px-5 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-2xl font-medium transition-colors">
+          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <Archive className="w-5 h-5" />
             Cash Drawer
           </a>
-          <a href="#" className="flex items-center gap-4 px-5 py-3.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-2xl font-medium transition-colors">
+          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <ReceiptText className="w-5 h-5" />
             Issue Receipt
           </a>
@@ -62,11 +71,21 @@ export default function CashierDashboard() {
       </aside>
 
       {/* MAIN CONTENT */}
-      <main className="flex-1 flex flex-col min-h-screen overflow-hidden">
+      <main className="flex-1 flex flex-col min-h-screen overflow-hidden lg:w-[calc(100%-16rem)]">
         
         {/* Header */}
-        <header className="h-20 bg-white/50 flex items-center justify-end px-8 gap-6">
-          <button className="text-slate-400 hover:text-slate-600 transition-colors">
+        <header className="h-20 bg-white/50 flex items-center justify-between px-4 sm:px-8 gap-4 sm:gap-6">
+          <div className="flex items-center">
+            <button 
+              className="lg:hidden text-slate-500 hover:text-slate-700 mr-4"
+              onClick={() => setIsMobileMenuOpen(true)}
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+          </div>
+          
+          <div className="flex items-center gap-4 sm:gap-6 ml-auto">
+            <button className="text-slate-400 hover:text-slate-600 transition-colors">
             <Bell className="w-6 h-6" />
           </button>
           <div className="flex items-center gap-3 bg-white border border-slate-200 py-2 px-4 rounded-full cursor-pointer hover:bg-slate-50 transition-colors shadow-sm">
@@ -75,6 +94,7 @@ export default function CashierDashboard() {
             </div>
             <span className="font-medium text-sm text-slate-700">Cashier</span>
             <ChevronDown className="w-4 h-4 text-slate-400" />
+          </div>
           </div>
         </header>
 
