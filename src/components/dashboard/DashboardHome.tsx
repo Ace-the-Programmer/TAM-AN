@@ -108,8 +108,8 @@ export function DashboardHome() {
         </nav>
       </aside>
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col">
+      {/* Main content — bottom padding on small screens clears the fixed mobile tab bar */}
+      <div className="flex flex-1 flex-col max-lg:pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
         {/* Top bar */}
         {activeTab !== "profile" && (
           <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-card shrink-0">
@@ -337,7 +337,7 @@ export function DashboardHome() {
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 border-t border-border bg-card flex justify-around py-2 z-50">
+      <nav className="lg:hidden fixed inset-x-0 bottom-0 z-50 flex justify-around border-t border-border bg-card pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
         {navItems.map((item) => (
           <button
             key={item.label}

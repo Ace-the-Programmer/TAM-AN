@@ -49,7 +49,7 @@ export function DashboardMore() {
   );
 
   return (
-    <main className="flex-1 p-6 lg:p-8 max-w-2xl mx-auto w-full pb-24 lg:pb-8">
+    <main className="mx-auto w-full max-w-2xl flex-1 p-6 lg:p-8">
       <h1 className="text-2xl font-bold text-foreground mb-6">More</h1>
 
       <Section title="Security" items={securityItems} />
