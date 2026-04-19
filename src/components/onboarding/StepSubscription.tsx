@@ -1,132 +1,163 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
+import { ArrowLeft } from "lucide-react";
 
 interface Props {
   onNext: () => void;
+  onBack?: () => void;
 }
 
-const terms = [
-  "I shall pay my subscribed shares in accordance with the schedule agreed upon.",
-  "Failure to pay on the due date shall subject my account to the penalties prescribed by the cooperative.",
-  "I agree to abide by the by-laws, policies, and resolutions of Tam-an BMPC.",
-  "I understand that my share capital is at risk and may be reduced in case of cooperative losses.",
-  "I authorize deductions from my deposits or benefits for any obligations due the cooperative.",
-];
+export function StepSubscription({ onNext, onBack }: Props) {
+  const [shares, setShares] = useState<number>(50);
+  const [sharePayment, setSharePayment] = useState<number>(0);
+  const [termsAgreed, setTermsAgreed] = useState(false);
+  const [amountError, setAmountError] = useState("");
 
-const fees = [
-  { label: "Membership Fee", amount: 100 },
-  { label: "Damayan Fund", amount: 50 },
-  { label: "Blood Samaritan Fund", amount: 50 },
-  { label: "Initial Share Capital", amount: 5000 },
-  { label: "Initial Savings Deposit", amount: 500 },
-];
+  const membershipFee = 100;
+  const damayanFund = 50;
+  const bloodSamaritan = 50;
+  const initSavings = 500;
+  const fixedFees = membershipFee + damayanFund + bloodSamaritan + initSavings;
 
-export function StepSubscription({ onNext }: Props) {
-  const [shares, setShares] = useState(50);
-  const [agreed, setAgreed] = useState(false);
-  const parValue = 100;
-  const totalSubscription = shares * parValue;
-  const totalFees = fees.reduce((s, f) => s + f.amount, 0);
+  const totalSubscription = shares * 100;
+  const totalPayment = fixedFees + (sharePayment * 100);
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center justify-center gap-3 mb-6">
-        <h1 className="text-xl font-bold text-foreground">Subscription Agreement</h1>
+    <div className="flex flex-col h-full w-full max-w-lg mx-auto relative pb-8">
+      {onBack && (
+        <button
+          onClick={onBack}
+          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Cancel
+        </button>
+      )}
+
+      <div className="text-center">
+        <h1 className="text-3xl font-extrabold text-foreground mb-1">Subscription Agreement</h1>
+        <p className="text-muted-foreground mb-8">Subscribe to the share capital and pay your initial fees.</p>
       </div>
 
-      <div className="flex-1 overflow-y-auto pr-1 -mr-1 space-y-6 pb-4">
-        <p className="text-sm text-foreground leading-relaxed">
-          I, <span className="font-semibold">Member</span>, do hereby subscribe to the share capital of{" "}
-          <span className="font-semibold">Tam-an Banaue Multipurpose Cooperative</span> under the following terms and conditions:
-        </p>
-
-        {/* Share Subscription */}
-        <div className="border border-brand/20 bg-brand-light/50 rounded-xl p-4 space-y-3">
-          <h2 className="text-base font-semibold text-foreground">Share Subscription</h2>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <Label htmlFor="shares">Number of Shares (50–500)</Label>
+      <div className="flex-1 overflow-y-auto pr-1 -mr-1 space-y-6 pb-28">
+        <div className="border border-border rounded-xl p-5 bg-card space-y-4 shadow-sm">
+           <h2 className="font-semibold text-foreground">Share Subscription</h2>
+           <div className="space-y-2">
+              <label className="text-sm font-medium">Number of Shares (50-500)</label>
               <Input
-                id="shares"
                 type="number"
-                min={50}
-                max={500}
                 value={shares}
+                className="text-lg font-bold"
                 onChange={(e) => {
-                  const v = Math.max(50, Math.min(500, Number(e.target.value) || 50));
-                  setShares(v);
+                   const val = Number(e.target.value);
+                   setShares(val);
+                   if (val < 50 || val > 500) {
+                     setAmountError("Shares must be between 50 and 500.");
+                   } else {
+                     setAmountError("");
+                   }
                 }}
-                className="mt-1.5"
               />
-            </div>
-            <div>
-              <Label>Par Value per Share</Label>
-              <p className="mt-1.5 h-9 flex items-center text-sm font-medium text-foreground">₱100.00</p>
-            </div>
-          </div>
-          <div className="border-t border-brand/10 pt-3">
-            <p className="text-sm text-muted-foreground">Total Subscription</p>
-            <p className="text-2xl font-bold text-brand">
-              ₱{totalSubscription.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
-            </p>
-          </div>
+              {amountError && <p className="text-xs text-destructive">{amountError}</p>}
+           </div>
+           
+           <div className="flex justify-between text-sm">
+             <span className="text-muted-foreground">Par Value per Share</span>
+             <span className="font-medium">₱100.00</span>
+           </div>
+           <div className="flex justify-between text-sm pt-4 border-t border-border">
+             <span className="font-semibold text-foreground">Total Subscription</span>
+             <span className="font-bold text-[#4b6bfb]">₱{totalSubscription.toLocaleString()}</span>
+           </div>
         </div>
 
-        {/* Terms */}
-        <div>
-          <h2 className="text-base font-semibold text-foreground mb-3">Terms & Conditions</h2>
-          <ol className="list-decimal pl-5 space-y-2 text-sm text-foreground leading-relaxed">
-            {terms.map((t, i) => (
-              <li key={i}>{t}</li>
-            ))}
-          </ol>
+        <div className="border border-border rounded-xl p-5 bg-card space-y-4 shadow-sm">
+           <h2 className="font-semibold text-foreground">Initial Fees Summary</h2>
+           <div className="space-y-3 text-sm">
+             <div className="flex justify-between">
+               <span className="text-muted-foreground">Membership Fee</span>
+               <span className="font-medium">₱{membershipFee.toFixed(2)}</span>
+             </div>
+             <div className="flex justify-between">
+               <span className="text-muted-foreground">Damayan Fund</span>
+               <span className="font-medium">₱{damayanFund.toFixed(2)}</span>
+             </div>
+             <div className="flex justify-between">
+               <span className="text-muted-foreground">Blood Samaritan Fund</span>
+               <span className="font-medium">₱{bloodSamaritan.toFixed(2)}</span>
+             </div>
+             <div className="flex justify-between">
+               <span className="text-muted-foreground">Initial Savings Deposit</span>
+               <span className="font-medium">₱{initSavings.toFixed(2)}</span>
+             </div>
+             <div className="flex justify-between pt-4 border-t border-border">
+               <span className="font-semibold text-foreground">Initial Payment Due Today</span>
+               <span className="font-bold">₱{fixedFees.toFixed(2)}</span>
+             </div>
+           </div>
         </div>
 
-        {/* Fees */}
-        <div>
-          <h2 className="text-base font-semibold text-foreground mb-3">Initial Fees Summary</h2>
-          <div className="border border-border rounded-xl overflow-hidden">
-            {fees.map((f, i) => (
-              <div
-                key={i}
-                className={`flex justify-between px-4 py-2.5 text-sm ${
-                  i < fees.length - 1 ? "border-b border-border" : ""
-                }`}
-              >
-                <span className="text-foreground">{f.label}</span>
-                <span className="font-medium text-foreground">
-                  ₱{f.amount.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
-                </span>
-              </div>
-            ))}
-            <div className="flex justify-between px-4 py-3 bg-muted text-sm font-semibold">
-              <span className="text-foreground">Total Initial Payment</span>
-              <span className="text-brand">
-                ₱{totalFees.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
-              </span>
-            </div>
-          </div>
+        <div className="border border-border rounded-xl p-5 bg-card space-y-4 shadow-sm">
+           <div>
+             <h2 className="font-semibold text-foreground mb-1">Share Capital Payment Today</h2>
+             <p className="text-xs text-muted-foreground">
+               You may pay your share capital later, or you can pay its partial or full amount now. By paying at least ₱5,000 to the cooperative, you will be queued to become an approved Regular Member.
+             </p>
+           </div>
+           
+           <div className="space-y-2">
+              <Input
+                type="number"
+                min={0}
+                max={shares}
+                value={sharePayment}
+                onChange={(e) => {
+                  let val = Number(e.target.value);
+                  if (val < 0) val = 0;
+                  if (val > shares) val = shares;
+                  setSharePayment(val);
+                }}
+                className="text-lg font-bold"
+              />
+           </div>
+           
+           <div className="flex justify-between items-center pt-4 border-t border-border">
+             <span className="text-lg font-bold text-foreground">Total Payment</span>
+             <span className="text-2xl font-extrabold text-[#4b6bfb] tracking-tight">₱{totalPayment.toLocaleString()}</span>
+           </div>
+        </div>
+
+        <div className="bg-muted/30 rounded-xl p-5 flex items-start gap-3 border border-border/50">
+           <div className="pt-0.5">
+             <input 
+               type="checkbox" 
+               className="w-5 h-5 rounded border-gray-300 text-[#4b6bfb] focus:ring-[#4b6bfb] cursor-pointer accent-[#4b6bfb]" 
+               checked={termsAgreed} 
+               onChange={(e) => setTermsAgreed(e.target.checked)} 
+             />
+           </div>
+           <div className="text-xs text-muted-foreground space-y-2 leading-relaxed">
+             <p className="font-bold text-foreground">Terms & Conditions</p>
+             <p>I shall pay my subscribed shares in accordance with the schedule agreed upon.</p>
+             <p>Failure to pay on the due date shall subject my account to the penalties prescribed by the cooperative.</p>
+             <p>I agree to abide by the by-laws, policies, and resolutions of Tam-an BMPC.</p>
+             <p>I understand that my share capital is at risk and may be reduced in case of cooperative losses.</p>
+             <p>I authorize deductions from my deposits or benefits for any obligations due the cooperative.</p>
+           </div>
         </div>
       </div>
 
-      {/* Sticky footer */}
-      <div className="border-t border-border pt-4 mt-2 space-y-4">
-        <label className="flex items-start gap-3 cursor-pointer">
-          <Checkbox
-            checked={agreed}
-            onCheckedChange={(v) => setAgreed(v === true)}
-            className="mt-0.5"
-          />
-          <span className="text-xs text-foreground leading-relaxed">
-            I certify that I have read, understood, and agree to all the terms and conditions of this Subscription Agreement.
-          </span>
-        </label>
-        <Button variant="brand" size="xl" className="w-full" disabled={!agreed} onClick={onNext}>
-          Sign Agreement & Continue
-        </Button>
+      <div className="absolute bottom-0 left-0 right-0 w-full z-10 pt-4 bg-background">
+        <div className="w-full flex flex-col items-center">
+          <Button
+            disabled={!termsAgreed || amountError !== ""}
+            className="w-full h-12 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/20"
+            onClick={onNext}
+          >
+            Sign Agreement & Continue
+          </Button>
+        </div>
       </div>
     </div>
   );
