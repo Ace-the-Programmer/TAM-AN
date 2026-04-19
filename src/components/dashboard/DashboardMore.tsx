@@ -1,6 +1,12 @@
 import { Key, Bell, Heart, Headphones, Info, ChevronRight, LogOut } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
 
 export function DashboardMore() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    navigate({ to: "/", replace: true });
+  };
   const securityItems = [
     { title: "Change Passcode", subtitle: "Update your 4-digit PIN", icon: Key },
   ];
@@ -50,7 +56,11 @@ export function DashboardMore() {
       <Section title="Preferences" items={preferenceItems} />
       <Section title="Help" items={helpItems} />
 
-      <button className="w-full flex justify-center items-center gap-2 border border-red-200 text-red-500 bg-transparent hover:bg-red-50 py-3 rounded-2xl font-semibold transition-colors mt-2">
+      <button
+        type="button"
+        onClick={handleLogout}
+        className="w-full flex justify-center items-center gap-2 border border-red-200 text-red-500 bg-transparent hover:bg-red-50 py-3 rounded-2xl font-semibold transition-colors mt-2"
+      >
         <LogOut className="w-4 h-4" />
         Log out
       </button>
