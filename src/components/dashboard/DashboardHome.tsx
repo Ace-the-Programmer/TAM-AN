@@ -133,66 +133,67 @@ export function DashboardHome() {
 
         {/* Tab content */}
         {activeTab === "home" && (
-          <main className="flex-1 p-6 lg:p-8 max-w-3xl mx-auto w-full space-y-6">
-            {/* Membership Status Card */}
-            <div className="rounded-2xl bg-[#4b6bfb] bg-gradient-to-br from-[#4b6bfb] to-[#6b4bfb] p-6 text-white relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-white/10 -translate-y-1/2 translate-x-1/4" />
-               <div className="absolute bottom-0 right-0 w-40 h-40 rounded-full bg-white/5 translate-y-1/3 translate-x-1/2" />
-               
-               <div className="relative z-10 space-y-4">
-                 <div className="flex items-center gap-2">
-                   <Sparkles className="w-4 h-4 opacity-80" />
-                   <p className="text-sm font-medium opacity-80">Membership Status</p>
-                 </div>
-                 
-                 <div>
-                   <h2 className="text-2xl font-bold tracking-tight mb-1">
-                     {paidShareCapital >= 5000 ? "Pending Bookkeeper Classification" : "Awaiting Approval"}
-                   </h2>
-                   <p className="text-sm opacity-90">
-                     {paidShareCapital >= 5000 
-                       ? "You have paid the minimum share capital. Your account is being verified for Regular Membership." 
-                       : "Your application is with the Bookkeeper for classification."}
-                   </p>
-                 </div>
+          <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 p-6 lg:max-w-6xl lg:p-8">
+            {/* Membership status — same layout as before, full width on web */}
+            <div className="relative w-full overflow-hidden rounded-2xl bg-[#4b6bfb] bg-gradient-to-br from-[#4b6bfb] to-[#6b4bfb] p-6 text-white sm:p-8">
+              <div className="absolute right-0 top-0 h-64 w-64 translate-x-1/4 -translate-y-1/2 rounded-full bg-white/10" />
+              <div className="absolute bottom-0 right-0 h-40 w-40 translate-x-1/2 translate-y-1/3 rounded-full bg-white/5" />
 
-                 <div className="pt-2">
-                   <div className="flex justify-between items-center text-xs mb-2">
-                     <span>Share Capital Progress</span>
-                     <span className="font-medium">₱{paidShareCapital.toLocaleString()} / ₱5,000</span>
-                   </div>
-                   <div className="h-1.5 w-full bg-white/20 rounded-full overflow-hidden">
-                     <div 
-                       className="h-full bg-white rounded-full transition-all duration-500" 
-                       style={{ width: `${Math.min(100, (paidShareCapital / 5000) * 100)}%` }} 
-                     />
-                   </div>
-                   {paidShareCapital < 5000 && (
-                     <p className="text-[10px] opacity-70 mt-2 text-right">
-                       Pay ₱{(5000 - paidShareCapital).toLocaleString()} more to unlock Regular Member status.
-                     </p>
-                   )}
-                 </div>
-               </div>
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 opacity-80" />
+                  <p className="text-sm font-medium opacity-80">Membership Status</p>
+                </div>
+
+                <div>
+                  <h2 className="mb-1 text-2xl font-bold tracking-tight">
+                    {paidShareCapital >= 5000 ? "Pending Bookkeeper Classification" : "Awaiting Approval"}
+                  </h2>
+                  <p className="text-sm opacity-90">
+                    {paidShareCapital >= 5000
+                      ? "You have paid the minimum share capital. Your account is being verified for Regular Membership."
+                      : "Your application is with the Bookkeeper for classification."}
+                  </p>
+                </div>
+
+                <div className="pt-2">
+                  <div className="mb-2 flex items-center justify-between text-xs">
+                    <span>Share Capital Progress</span>
+                    <span className="font-medium">₱{paidShareCapital.toLocaleString()} / ₱5,000</span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/20">
+                    <div
+                      className="h-full rounded-full bg-white transition-all duration-500"
+                      style={{ width: `${Math.min(100, (paidShareCapital / 5000) * 100)}%` }}
+                    />
+                  </div>
+                  {paidShareCapital < 5000 && (
+                    <p className="mt-2 text-right text-[10px] opacity-70">
+                      Pay ₱{(5000 - paidShareCapital).toLocaleString()} more to unlock Regular Member status.
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
 
-            {/* Payment Due Card */}
+            {/* Payment due — unchanged style, full width */}
             {!hasPaidInitialDue && (
-              <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-5 flex items-center justify-between">
-                <div>
-                  <h3 className="font-semibold text-destructive flex items-center gap-2">
-                    <AlertCircle className="w-5 h-5" />
+              <div className="flex w-full items-center justify-between gap-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-5 sm:p-6">
+                <div className="min-w-0">
+                  <h3 className="flex items-center gap-2 font-semibold text-destructive">
+                    <AlertCircle className="h-5 w-5 shrink-0" />
                     Payment Due Today
                   </h3>
-                  <p className="text-sm text-foreground mt-1">
+                  <p className="mt-1 text-sm text-foreground">
                     Initial Fees + {pendingSharesValue} Share Capital
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="text-2xl font-black text-destructive tracking-tight">₱{totalDueAmount.toLocaleString()}</p>
-                  <button 
+                <div className="shrink-0 text-right">
+                  <p className="text-2xl font-black tracking-tight text-destructive">₱{totalDueAmount.toLocaleString()}</p>
+                  <button
+                    type="button"
                     onClick={() => setShowPaymentFlow(true)}
-                    className="mt-2 text-xs font-bold bg-destructive text-destructive-foreground hover:bg-destructive/90 px-5 py-2 rounded-full transition-colors"
+                    className="mt-2 rounded-full bg-destructive px-5 py-2 text-xs font-bold text-destructive-foreground transition-colors hover:bg-destructive/90"
                   >
                     Pay Now
                   </button>
@@ -200,27 +201,34 @@ export function DashboardHome() {
               </div>
             )}
 
-            {/* Savings Deposit Card */}
-            <div className="border border-border rounded-2xl bg-card p-5 flex items-center justify-between">
-              <div>
-                <p className="text-sm font-semibold text-[#1e40af] uppercase tracking-wider mb-1">Savings Deposit</p>
-                <p className="text-3xl font-extrabold tracking-tight text-foreground">
-                  ₱{(savingsBalance + (hasPaidInitialDue ? 500 : 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </p>
+            {/* Savings + credit: side by side on large screens */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {/* Savings Deposit Card */}
+              <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-5">
+                <div>
+                  <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-[#1e40af]">Savings Deposit</p>
+                  <p className="text-3xl font-extrabold tracking-tight text-foreground">
+                    ₱
+                    {(savingsBalance + (hasPaidInitialDue ? 500 : 0)).toLocaleString(undefined, {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
+                  </p>
+                </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#dcfce7]">
+                  <PiggyBank className="h-6 w-6 text-[#16a34a]" />
+                </div>
               </div>
-              <div className="w-12 h-12 rounded-full bg-[#dcfce7] flex items-center justify-center shrink-0">
-                <PiggyBank className="w-6 h-6 text-[#16a34a]" />
-              </div>
-            </div>
 
-            {/* Credit Limit Card */}
-            <div className="border border-border rounded-2xl bg-card p-5">
-              <div className="flex items-center gap-2 text-muted-foreground mb-3">
-                <CreditCard className="w-4 h-4" />
-                <p className="text-sm">Pre-approved Credit Limit</p>
+              {/* Credit Limit Card */}
+              <div className="rounded-2xl border border-border bg-card p-5">
+                <div className="mb-3 flex items-center gap-2 text-muted-foreground">
+                  <CreditCard className="h-4 w-4" />
+                  <p className="text-sm">Pre-approved Credit Limit</p>
+                </div>
+                <p className="text-3xl font-extrabold tracking-tight text-foreground">₱15,000</p>
+                <p className="mt-1 text-xs text-muted-foreground">Unlocks once you become a Regular Member</p>
               </div>
-              <p className="text-3xl font-extrabold tracking-tight text-foreground">₱15,000</p>
-              <p className="text-xs text-muted-foreground mt-1">Unlocks once you become a Regular Member</p>
             </div>
 
             {/* Steps Card */}
