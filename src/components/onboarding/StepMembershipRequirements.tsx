@@ -110,8 +110,8 @@ function MembershipContent({
 export function StepMembershipRequirements({ onNext }: Props) {
   return (
     <div className="flex flex-col h-full">
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold text-foreground">Membership Requirements</h1>
+      <div className="mb-4 sm:mb-6 text-center">
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Membership Requirements</h1>
         <p className="text-muted-foreground text-sm mt-1">
           Review the requirements for your membership type.
         </p>

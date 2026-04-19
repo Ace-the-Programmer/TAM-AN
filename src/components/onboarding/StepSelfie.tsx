@@ -10,7 +10,7 @@ export function StepSelfie({ onNext }: Props) {
   return (
     <div className="flex-1 flex flex-col w-full h-full">
       <div className="w-full text-center">
-        <h1 className="text-2xl font-bold text-foreground">Selfie Liveness Check</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Selfie Liveness Check</h1>
         <p className="mt-2 text-muted-foreground text-sm">
           Take a selfie to verify your identity. Follow the on-screen prompts.
         </p>

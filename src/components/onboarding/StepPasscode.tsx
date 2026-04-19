@@ -21,7 +21,7 @@ export function StepPasscode({ onNext }: Props) {
   return (
     <div className="flex flex-col items-center justify-center h-full gap-8">
       <div className="flex flex-col items-center gap-3">
-        <h1 className="text-2xl font-bold text-foreground">Create a Passcode</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Create a Passcode</h1>
         <p className="text-muted-foreground text-sm">Enter a 4-digit passcode to secure your account.</p>
       </div>
 

@@ -9,10 +9,13 @@ interface Props {
 }
 
 export function StepSubscription({ onNext, onBack }: Props) {
-  const [shares, setShares] = useState<number>(50);
-  const [sharePayment, setSharePayment] = useState<number>(0);
+  const [shares, setShares] = useState<string>("50");
+  const [sharePayment, setSharePayment] = useState<string>("0");
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [amountError, setAmountError] = useState("");
+
+  const numShares = shares === "" ? 0 : Number(shares);
+  const numSharePayment = sharePayment === "" ? 0 : Number(sharePayment);
 
   const membershipFee = 100;
   const damayanFund = 50;
@@ -20,8 +23,8 @@ export function StepSubscription({ onNext, onBack }: Props) {
   const initSavings = 500;
   const fixedFees = membershipFee + damayanFund + bloodSamaritan + initSavings;
 
-  const totalSubscription = shares * 100;
-  const totalPayment = fixedFees + (sharePayment * 100);
+  const totalSubscription = numShares * 100;
+  const totalPayment = fixedFees + (numSharePayment * 100);
 
   return (
     <div className="flex flex-col h-full w-full max-w-lg mx-auto relative pb-8">
@@ -46,20 +49,26 @@ export function StepSubscription({ onNext, onBack }: Props) {
            <div className="space-y-2">
               <label className="text-sm font-medium">Number of Shares (50-500)</label>
               <Input
-                type="number"
+                type="text"
+                inputMode="numeric"
                 value={shares}
                 className="text-lg font-bold"
                 onChange={(e) => {
-                   const val = Number(e.target.value);
+                   const val = e.target.value.replace(/\D/g, "");
                    setShares(val);
-                   if (val < 50 || val > 500) {
+                   const numVal = Number(val);
+                   if (val !== "" && (numVal < 50 || numVal > 500)) {
                      setAmountError("Shares must be between 50 and 500.");
                    } else {
                      setAmountError("");
                    }
                 }}
               />
-              {amountError && <p className="text-xs text-destructive">{amountError}</p>}
+              {shares === "" ? (
+                 <p className="text-xs text-destructive mt-1">This field is required.</p>
+              ) : amountError ? (
+                 <p className="text-xs text-destructive mt-1">{amountError}</p>
+              ) : null}
            </div>
            
            <div className="flex justify-between text-sm">
@@ -106,25 +115,31 @@ export function StepSubscription({ onNext, onBack }: Props) {
              </p>
            </div>
            
-           <div className="space-y-2">
+            <div className="space-y-2">
               <Input
-                type="number"
-                min={0}
-                max={shares}
+                type="text"
+                inputMode="numeric"
                 value={sharePayment}
                 onChange={(e) => {
-                  let val = Number(e.target.value);
-                  if (val < 0) val = 0;
-                  if (val > shares) val = shares;
+                  let val = e.target.value.replace(/\D/g, "");
                   setSharePayment(val);
+                }}
+                onBlur={() => {
+                   const val = Number(sharePayment);
+                   if (val > numShares) {
+                     setSharePayment(numShares.toString());
+                   }
                 }}
                 className="text-lg font-bold"
               />
-           </div>
+              {numSharePayment > numShares && (
+                <p className="text-xs text-destructive mt-1">Payment cannot exceed your total subscribed shares ({numShares}).</p>
+              )}
+            </div>
            
            <div className="flex justify-between items-center pt-4 border-t border-border">
              <span className="text-lg font-bold text-foreground">Total Payment</span>
-             <span className="text-2xl font-extrabold text-[#4b6bfb] tracking-tight">₱{totalPayment.toLocaleString()}</span>
+             <span className="text-xl sm:text-2xl font-extrabold text-[#4b6bfb] tracking-tight">₱{totalPayment.toLocaleString()}</span>
            </div>
         </div>
 
@@ -151,10 +166,10 @@ export function StepSubscription({ onNext, onBack }: Props) {
       <div className="absolute bottom-0 left-0 right-0 w-full z-10 pt-4 bg-background">
         <div className="w-full flex flex-col items-center">
           <Button
-            disabled={!termsAgreed || amountError !== ""}
+            disabled={!termsAgreed || amountError !== "" || shares === "" || numShares < 50 || numShares > 500 || sharePayment === "" || numSharePayment > numShares}
             className="w-full h-12 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/20"
             onClick={() => {
-              localStorage.setItem("onboarding_share_payment", sharePayment.toString());
+              localStorage.setItem("onboarding_share_payment", numSharePayment.toString());
               onNext();
             }}
           >

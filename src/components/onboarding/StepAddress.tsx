@@ -17,30 +17,30 @@ interface Props {
 
 function AddressFields({ prefix }: { prefix: string }) {
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
         <Label htmlFor={`${prefix}-building`}>Building / House No.</Label>
-        <Input id={`${prefix}-building`} placeholder="123" className="mt-1.5" />
+        <Input id={`${prefix}-building`} placeholder="Enter house no." className="mt-1.5" />
       </div>
       <div>
         <Label htmlFor={`${prefix}-street`}>Street</Label>
-        <Input id={`${prefix}-street`} placeholder="Rizal St." className="mt-1.5" />
+        <Input id={`${prefix}-street`} placeholder="Enter street" className="mt-1.5" />
       </div>
       <div>
         <Label htmlFor={`${prefix}-province`}>Province</Label>
-        <Input id={`${prefix}-province`} placeholder="Ifugao" className="mt-1.5" />
+        <Input id={`${prefix}-province`} placeholder="Enter province" className="mt-1.5" />
       </div>
       <div>
         <Label htmlFor={`${prefix}-city`}>City / Municipality</Label>
-        <Input id={`${prefix}-city`} placeholder="Banaue" className="mt-1.5" />
+        <Input id={`${prefix}-city`} placeholder="Enter city" className="mt-1.5" />
       </div>
       <div>
         <Label htmlFor={`${prefix}-barangay`}>Barangay</Label>
-        <Input id={`${prefix}-barangay`} placeholder="Tam-an" className="mt-1.5" />
+        <Input id={`${prefix}-barangay`} placeholder="Enter barangay" className="mt-1.5" />
       </div>
       <div>
         <Label htmlFor={`${prefix}-zip`}>Zip Code</Label>
-        <Input id={`${prefix}-zip`} placeholder="3601" className="mt-1.5" />
+        <Input id={`${prefix}-zip`} placeholder="Enter zip code" className="mt-1.5" />
       </div>
     </div>
   );
@@ -49,8 +49,8 @@ function AddressFields({ prefix }: { prefix: string }) {
 export function StepAddress({ onNext, onBack }: Props) {
   return (
     <div className="flex flex-col h-full">
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold text-foreground">Present Address</h1>
+      <div className="mb-4 sm:mb-6 text-center">
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Present Address</h1>
         <p className="text-muted-foreground text-sm mt-1 mb-6">Enter your home and business address.</p>
         <FormProgressTracker currentStep={1} />
       </div>
@@ -72,7 +72,7 @@ export function StepAddress({ onNext, onBack }: Props) {
             <SelectTrigger className="mt-1.5">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent position="popper" side="bottom">
               <SelectItem value="elementary">Elementary</SelectItem>
               <SelectItem value="high-school">High School</SelectItem>
               <SelectItem value="vocational">Vocational</SelectItem>

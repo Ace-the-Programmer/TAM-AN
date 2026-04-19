@@ -14,7 +14,7 @@ export function StepVerificationComplete({ onNext }: Props) {
           <ShieldCheck className="w-14 h-14 text-brand" />
         </div>
         <div className="text-center space-y-3">
-          <h1 className="text-2xl font-bold text-foreground">Verification Complete</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">Verification Complete</h1>
           <p className="text-muted-foreground text-sm max-w-[280px]">
             Your identity verified successfully.
           </p>

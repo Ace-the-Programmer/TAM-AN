@@ -182,7 +182,7 @@ export function StepLogin({ onBack }: Props) {
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-2xl font-semibold transition-all ${memberOtp.length === i
+                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-xl sm:text-2xl font-semibold transition-all ${memberOtp.length === i
                     ? "border-blue-400 shadow-[0_0_0_1px_rgba(96,165,250,0.5)] bg-blue-50/30"
                     : "border-slate-200 bg-slate-50/50"
                     }`}
@@ -395,7 +395,7 @@ export function StepLogin({ onBack }: Props) {
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-2xl font-semibold transition-all ${adminOtp.length === i
+                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-xl sm:text-2xl font-semibold transition-all ${adminOtp.length === i
                     ? "border-blue-400 shadow-[0_0_0_1px_rgba(96,165,250,0.5)] bg-blue-50/30"
                     : "border-slate-200 bg-slate-50/50"
                     }`}
