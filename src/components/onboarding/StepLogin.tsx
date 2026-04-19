@@ -29,8 +29,32 @@ export function StepLogin({ onBack }: Props) {
   const otpInputRef = useRef<HTMLInputElement>(null);
   const passcodeRef = useRef<HTMLInputElement>(null);
 
-  const handleComplete = () => {
+  const handleMemberComplete = () => {
     navigate({ to: "/dashboard" });
+  };
+
+  const handleAdminComplete = () => {
+    if (adminPin !== "1234") {
+      alert("Invalid passcode");
+      return;
+    }
+
+    const adminRoutes: Record<string, string> = {
+      "bookkeeper@gmail.com": "/bookkeeper",
+      "loanofficer@gmail.com": "/loan-officer",
+      "cashier@gmail.com": "/cashier",
+      "sao@gmail.com": "/sao",
+      "branchmanager@gmail.com": "/branch-manager",
+    };
+
+    const targetRoute = adminRoutes[email.toLowerCase()];
+
+    if (targetRoute) {
+      // @ts-ignore - dynamic route based on mock auth
+      navigate({ to: targetRoute });
+    } else {
+      alert("Admin account not found");
+    }
   };
 
   // --- MEMBER VIEWS ---
@@ -107,17 +131,16 @@ export function StepLogin({ onBack }: Props) {
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-2xl font-semibold transition-all ${
-                    memberOtp.length === i 
-                      ? "border-blue-400 shadow-[0_0_0_1px_rgba(96,165,250,0.5)] bg-blue-50/30" 
-                      : "border-slate-200 bg-slate-50/50"
-                  }`}
+                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-2xl font-semibold transition-all ${memberOtp.length === i
+                    ? "border-blue-400 shadow-[0_0_0_1px_rgba(96,165,250,0.5)] bg-blue-50/30"
+                    : "border-slate-200 bg-slate-50/50"
+                    }`}
                 >
                   {memberOtp[i] || ""}
                 </div>
               ))}
             </div>
-            
+
             <input
               ref={otpInputRef}
               type="tel"
@@ -162,11 +185,10 @@ export function StepLogin({ onBack }: Props) {
               {[0, 1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className={`w-[18px] h-[18px] rounded-full border-[1.5px] transition-all duration-200 ${
-                    i < memberPin.length
-                      ? "bg-slate-400 border-slate-400"
-                      : "border-slate-300 bg-transparent"
-                  }`}
+                  className={`w-[18px] h-[18px] rounded-full border-[1.5px] transition-all duration-200 ${i < memberPin.length
+                    ? "bg-slate-400 border-slate-400"
+                    : "border-slate-300 bg-transparent"
+                    }`}
                 />
               ))}
             </div>
@@ -190,7 +212,7 @@ export function StepLogin({ onBack }: Props) {
               variant="brand"
               size="xl"
               className="w-full rounded-full"
-              onClick={handleComplete}
+              onClick={handleMemberComplete}
               disabled={memberPin.length < 4}
             >
               Continue
@@ -271,17 +293,16 @@ export function StepLogin({ onBack }: Props) {
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-2xl font-semibold transition-all ${
-                    adminOtp.length === i 
-                      ? "border-blue-400 shadow-[0_0_0_1px_rgba(96,165,250,0.5)] bg-blue-50/30" 
-                      : "border-slate-200 bg-slate-50/50"
-                  }`}
+                  className={`w-11 h-14 rounded-xl border flex items-center justify-center text-2xl font-semibold transition-all ${adminOtp.length === i
+                    ? "border-blue-400 shadow-[0_0_0_1px_rgba(96,165,250,0.5)] bg-blue-50/30"
+                    : "border-slate-200 bg-slate-50/50"
+                    }`}
                 >
                   {adminOtp[i] || ""}
                 </div>
               ))}
             </div>
-            
+
             <input
               ref={otpInputRef}
               type="tel"
@@ -326,11 +347,10 @@ export function StepLogin({ onBack }: Props) {
               {[0, 1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className={`w-[18px] h-[18px] rounded-full border-[1.5px] transition-all duration-200 ${
-                    i < adminPin.length
-                      ? "bg-slate-400 border-slate-400"
-                      : "border-slate-300 bg-transparent"
-                  }`}
+                  className={`w-[18px] h-[18px] rounded-full border-[1.5px] transition-all duration-200 ${i < adminPin.length
+                    ? "bg-slate-400 border-slate-400"
+                    : "border-slate-300 bg-transparent"
+                    }`}
                 />
               ))}
             </div>
@@ -354,7 +374,7 @@ export function StepLogin({ onBack }: Props) {
               variant="brand"
               size="xl"
               className="w-full rounded-full"
-              onClick={handleComplete}
+              onClick={handleAdminComplete}
               disabled={adminPin.length < 4}
             >
               Continue

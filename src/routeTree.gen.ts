@@ -9,12 +9,42 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SaoRouteImport } from './routes/sao'
+import { Route as LoanOfficerRouteImport } from './routes/loan-officer'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CashierRouteImport } from './routes/cashier'
+import { Route as BranchManagerRouteImport } from './routes/branch-manager'
+import { Route as BookkeeperRouteImport } from './routes/bookkeeper'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SaoRoute = SaoRouteImport.update({
+  id: '/sao',
+  path: '/sao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoanOfficerRoute = LoanOfficerRouteImport.update({
+  id: '/loan-officer',
+  path: '/loan-officer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CashierRoute = CashierRouteImport.update({
+  id: '/cashier',
+  path: '/cashier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BranchManagerRoute = BranchManagerRouteImport.update({
+  id: '/branch-manager',
+  path: '/branch-manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookkeeperRoute = BookkeeperRouteImport.update({
+  id: '/bookkeeper',
+  path: '/bookkeeper',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,37 +55,114 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bookkeeper': typeof BookkeeperRoute
+  '/branch-manager': typeof BranchManagerRoute
+  '/cashier': typeof CashierRoute
   '/dashboard': typeof DashboardRoute
+  '/loan-officer': typeof LoanOfficerRoute
+  '/sao': typeof SaoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bookkeeper': typeof BookkeeperRoute
+  '/branch-manager': typeof BranchManagerRoute
+  '/cashier': typeof CashierRoute
   '/dashboard': typeof DashboardRoute
+  '/loan-officer': typeof LoanOfficerRoute
+  '/sao': typeof SaoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bookkeeper': typeof BookkeeperRoute
+  '/branch-manager': typeof BranchManagerRoute
+  '/cashier': typeof CashierRoute
   '/dashboard': typeof DashboardRoute
+  '/loan-officer': typeof LoanOfficerRoute
+  '/sao': typeof SaoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/bookkeeper'
+    | '/branch-manager'
+    | '/cashier'
+    | '/dashboard'
+    | '/loan-officer'
+    | '/sao'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard'
-  id: '__root__' | '/' | '/dashboard'
+  to:
+    | '/'
+    | '/bookkeeper'
+    | '/branch-manager'
+    | '/cashier'
+    | '/dashboard'
+    | '/loan-officer'
+    | '/sao'
+  id:
+    | '__root__'
+    | '/'
+    | '/bookkeeper'
+    | '/branch-manager'
+    | '/cashier'
+    | '/dashboard'
+    | '/loan-officer'
+    | '/sao'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookkeeperRoute: typeof BookkeeperRoute
+  BranchManagerRoute: typeof BranchManagerRoute
+  CashierRoute: typeof CashierRoute
   DashboardRoute: typeof DashboardRoute
+  LoanOfficerRoute: typeof LoanOfficerRoute
+  SaoRoute: typeof SaoRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sao': {
+      id: '/sao'
+      path: '/sao'
+      fullPath: '/sao'
+      preLoaderRoute: typeof SaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loan-officer': {
+      id: '/loan-officer'
+      path: '/loan-officer'
+      fullPath: '/loan-officer'
+      preLoaderRoute: typeof LoanOfficerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cashier': {
+      id: '/cashier'
+      path: '/cashier'
+      fullPath: '/cashier'
+      preLoaderRoute: typeof CashierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/branch-manager': {
+      id: '/branch-manager'
+      path: '/branch-manager'
+      fullPath: '/branch-manager'
+      preLoaderRoute: typeof BranchManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookkeeper': {
+      id: '/bookkeeper'
+      path: '/bookkeeper'
+      fullPath: '/bookkeeper'
+      preLoaderRoute: typeof BookkeeperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,7 +177,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookkeeperRoute: BookkeeperRoute,
+  BranchManagerRoute: BranchManagerRoute,
+  CashierRoute: CashierRoute,
   DashboardRoute: DashboardRoute,
+  LoanOfficerRoute: LoanOfficerRoute,
+  SaoRoute: SaoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
