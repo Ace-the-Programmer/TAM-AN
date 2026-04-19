@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
 
 import { StepWelcome } from "./StepWelcome";
+import { StepLogin } from "./StepLogin";
 import { StepPermissions } from "./StepPermissions";
 import { StepPhone } from "./StepPhone";
 import { StepOTP } from "./StepOTP";
@@ -21,7 +22,7 @@ import { StepSubscription } from "./StepSubscription";
 import { StepPasscode } from "./StepPasscode";
 
 type Step =
-  | "welcome" | "permissions" | "phone" | "otp"
+  | "welcome" | "login" | "permissions" | "phone" | "otp"
   | "id-front" | "id-back" | "selfie" | "verified" | "privacy"
   | "membership" | "personal" | "address" | "beneficiaries"
   | "pmes" | "upload" | "subscription" | "passcode";
@@ -36,7 +37,9 @@ export function OnboardingFlow() {
   const renderStep = () => {
     switch (step) {
       case "welcome":
-        return <StepWelcome onNext={() => goTo("permissions")} />;
+        return <StepWelcome onLogin={() => goTo("login")} onSignUp={() => goTo("permissions")} />;
+      case "login":
+        return <StepLogin onBack={() => goTo("welcome")} />;
       case "permissions":
         return <StepPermissions onNext={() => goTo("phone")} />;
       case "phone":
