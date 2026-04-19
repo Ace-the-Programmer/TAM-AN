@@ -153,7 +153,10 @@ export function StepSubscription({ onNext, onBack }: Props) {
           <Button
             disabled={!termsAgreed || amountError !== ""}
             className="w-full h-12 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/20"
-            onClick={onNext}
+            onClick={() => {
+              localStorage.setItem("onboarding_share_payment", sharePayment.toString());
+              onNext();
+            }}
           >
             Sign Agreement & Continue
           </Button>

@@ -66,8 +66,12 @@ export function DashboardHome() {
     };
   }, []);
 
-  // Mocking the data chosen during Onboarding Step Subscription
-  const pendingSharesValue = 3; 
+  // Read the data chosen during Onboarding Step Subscription
+  const [pendingSharesValue, setPendingSharesValue] = useState(() => {
+    const saved = localStorage.getItem("onboarding_share_payment");
+    return saved ? parseInt(saved, 10) : 3;
+  });
+  
   const initialFeesAmount = 700;
   const totalDueAmount = initialFeesAmount + (pendingSharesValue * 100);
 

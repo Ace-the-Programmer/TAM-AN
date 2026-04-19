@@ -46,8 +46,9 @@ export function DashboardMembershipPaymentFlow({
 
         {/* --- STEP 1: AMOUNT --- */}
         {step === "amount" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <h1 className="text-3xl font-extrabold text-foreground mb-1">Make a Payment</h1>
+          <>
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <h1 className="text-3xl font-extrabold text-foreground mb-1">Make a Payment</h1>
             <p className="text-muted-foreground mb-6">Complete your initial fees or add to your share capital.</p>
 
             <div className="space-y-6">
@@ -101,24 +102,25 @@ export function DashboardMembershipPaymentFlow({
                  </div>
               </div>
             </div>
-
-            <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none flex justify-center z-10">
-              <div className="w-full max-w-lg pointer-events-auto">
-                <Button
-                  disabled={totalPayment <= 0}
-                  className="w-full h-14 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/20"
-                  onClick={() => setStep("scan")}
-                >
-                  Generate QR Code (₱{totalPayment.toLocaleString()})
-                </Button>
-              </div>
+          </div>
+          <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none flex justify-center z-10">
+            <div className="w-full max-w-lg pointer-events-auto animate-in fade-in duration-500">
+              <Button
+                disabled={totalPayment <= 0}
+                className="w-full h-14 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/20"
+                onClick={() => setStep("scan")}
+              >
+                Generate QR Code (₱{totalPayment.toLocaleString()})
+              </Button>
             </div>
           </div>
-        )}
+        </>
+      )}
 
         {/* --- STEP 2: SCAN --- */}
         {step === "scan" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col items-center">
+          <>
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col items-center">
             <div className="text-center mb-8">
               <h1 className="text-3xl font-extrabold text-foreground mb-1">Scan to Pay</h1>
               <p className="text-muted-foreground">Open your GCash app and scan the QR below.</p>
@@ -170,26 +172,27 @@ export function DashboardMembershipPaymentFlow({
               <Copy className="w-4 h-4" />
               Copy reference
             </button>
-
-            <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent flex flex-col items-center">
-              <div className="w-full max-w-lg pointer-events-auto text-center">
-                <Button
-                  className="w-full h-14 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white shadow-lg shadow-blue-500/20 mb-3"
-                  onClick={() => setStep("success")}
-                >
-                  I've Paid — Generate Receipt
-                </Button>
-                <p className="text-xs text-muted-foreground pb-2">
-                  Receipt will only be issued after payment is verified by the Cashier.
-                </p>
-              </div>
+          </div>
+          <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none flex flex-col items-center z-10">
+            <div className="w-full max-w-lg pointer-events-auto text-center animate-in fade-in duration-500">
+              <Button
+                className="w-full h-14 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white shadow-lg shadow-blue-500/20 mb-3"
+                onClick={() => setStep("success")}
+              >
+                I've Paid — Generate Receipt
+              </Button>
+              <p className="text-xs text-muted-foreground pb-2">
+                Receipt will only be issued after payment is verified by the Cashier.
+              </p>
             </div>
           </div>
-        )}
+        </>
+      )}
 
         {/* --- STEP 3: SUCCESS --- */}
         {step === "success" && (
-          <div className="animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center pt-8">
+          <>
+            <div className="animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center pt-8">
             <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-500 mb-6">
               <Check className="w-8 h-8" strokeWidth={3} />
             </div>
@@ -261,19 +264,20 @@ export function DashboardMembershipPaymentFlow({
                 </Button>
               </div>
             </div>
+          </div>
 
-            <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent flex justify-center">
-              <div className="w-full max-w-lg pointer-events-auto">
-                <Button
-                  className="w-full h-14 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white shadow-lg shadow-blue-500/20"
-                  onClick={() => onSuccess(totalPayment)}
-                >
-                  Done
-                </Button>
-              </div>
+          <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none flex justify-center z-10">
+            <div className="w-full max-w-lg pointer-events-auto animate-in fade-in duration-500">
+              <Button
+                className="w-full h-14 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white shadow-lg shadow-blue-500/20"
+                onClick={() => onSuccess(totalPayment)}
+              >
+                Done
+              </Button>
             </div>
           </div>
-        )}
+        </>
+      )}
       </div>
     </div>
   );
