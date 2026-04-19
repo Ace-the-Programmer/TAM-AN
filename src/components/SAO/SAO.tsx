@@ -1,4 +1,5 @@
 import React from 'react';
+import logo from '@/assets/logo.png';
 import { 
   Home, 
   MessageCircle, 
@@ -22,12 +23,7 @@ export default function SalesAccountOfficerDashboard() {
       <aside className="w-64 bg-white border-r border-slate-200 flex flex-col">
         {/* Logo Area */}
         <div className="h-20 flex items-center px-6 border-b border-transparent">
-          <div className="flex items-center gap-2 text-blue-900 font-bold text-xl tracking-tight">
-            <div className="w-10 h-10 rounded-full border-2 border-blue-500 flex items-center justify-center text-[10px] text-blue-600 font-black">
-              coop
-            </div>
-            TAM-AN <span className="text-blue-800">BMPC</span>
-          </div>
+          <img src={logo} alt="TAM-AN BMPC Logo" className="h-10 w-auto object-contain" />
         </div>
 
         {/* Sidebar Context Header */}
