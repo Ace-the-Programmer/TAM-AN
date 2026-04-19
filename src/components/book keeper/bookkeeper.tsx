@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import logo from '@/assets/logo.png';
 import { 
   Home, 
@@ -20,6 +20,44 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
 export default function BookkeeperDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [hasApprovedApp, setHasApprovedApp] = useState(false);
+
+  useEffect(() => {
+    const checkStatus = () => {
+      setHasApprovedApp(localStorage.getItem('applicationStatus') === 'approved');
+    };
+    checkStatus();
+    window.addEventListener('storage', checkStatus);
+    const interval = setInterval(checkStatus, 1000);
+    return () => {
+      window.removeEventListener('storage', checkStatus);
+      clearInterval(interval);
+    };
+  }, []);
+  
+  const todayDate = new Date().toISOString().split('T')[0];
+
+  let memberDirectory: any[] = [];
+  if (hasApprovedApp) {
+    memberDirectory = [
+      { id: 'M-1048', name: 'Ace Cumbe', type: 'Associate', status: 'Pending Bookkeeper', joined: todayDate }
+    ];
+  }
+
+  let awaitingClassificationList: any[] = [];
+  if (hasApprovedApp) {
+    awaitingClassificationList = [
+      { name: 'Ace Cumbe', id: 'M-1048', date: todayDate }
+    ];
+  }
+
+  let formIntakeList: any[] = [];
+  if (hasApprovedApp) {
+    formIntakeList = [
+      { title: 'Application Form - Ace Cumbe', status: 'Awaiting review', statusColor: 'bg-orange-50 text-orange-600' }
+    ];
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 flex font-sans">
@@ -44,22 +82,22 @@ export default function BookkeeperDashboard() {
 
         {/* Navigation */}
         <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 bg-blue-100 text-blue-600 rounded-xl font-medium transition-colors">
+          <button onClick={() => setActiveTab('overview')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'overview' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
             <Home className="w-5 h-5" />
             Overview
-          </a>
-          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
+          </button>
+          <button onClick={() => setActiveTab('manageMembers')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'manageMembers' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
             <Users className="w-5 h-5" />
             Manage Members
-          </a>
+          </button>
           <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <UserCheck className="w-5 h-5" />
             Classify Members
           </a>
-          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
+          <button onClick={() => setActiveTab('membershipForms')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'membershipForms' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
             <FileText className="w-5 h-5" />
             Membership Forms
-          </a>
+          </button>
           <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <ClipboardList className="w-5 h-5" />
             Progress Tracker
@@ -103,10 +141,20 @@ export default function BookkeeperDashboard() {
         <div className="flex-1 overflow-auto p-8 pt-4">
           
           <div className="mb-8">
-            <h1 className="text-3xl font-semibold text-slate-900">Bookkeeper</h1>
-            <p className="text-slate-500 mt-1">Membership records & classification</p>
+            <h1 className="text-3xl font-semibold text-slate-900">
+              {activeTab === 'overview' ? 'Bookkeeper Overview' : 
+               activeTab === 'manageMembers' ? 'Manage Members' : 
+               'Membership Forms'}
+            </h1>
+            <p className="text-slate-500 mt-1">
+              {activeTab === 'overview' ? 'Membership records & classification overview' : 
+               activeTab === 'manageMembers' ? 'Directory of all active and pending members' : 
+               'Intake of new membership forms and KYC data'}
+            </p>
           </div>
 
+          {activeTab === 'overview' && (
+            <>
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <Card className="shadow-sm border-slate-200 rounded-2xl">
@@ -157,8 +205,10 @@ export default function BookkeeperDashboard() {
               </CardContent>
             </Card>
           </div>
+            </>
+          )}
 
-          {/* Member Directory Table */}
+          {activeTab === 'manageMembers' && (
           <Card className="mb-8 shadow-sm border-slate-200 rounded-2xl">
             <CardHeader className="flex flex-row items-center justify-between py-5 px-6 border-b border-transparent">
               <CardTitle className="text-lg font-semibold text-slate-800">Member directory</CardTitle>
@@ -177,14 +227,7 @@ export default function BookkeeperDashboard() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {[
-                    { id: 'M-1042', name: 'Maria Santos', type: 'Regular', status: 'Active', joined: '2021-03-14' },
-                    { id: 'M-1043', name: 'Juan Dela Cruz', type: 'Associate', status: 'Pending KYC', joined: '2026-04-10' },
-                    { id: 'M-1044', name: 'Ana Reyes', type: 'Regular', status: 'Active', joined: '2022-08-02' },
-                    { id: 'M-1045', name: 'Pedro Lim', type: 'Associate', status: 'PMES Pending', joined: '2026-04-12' },
-                    { id: 'M-1046', name: 'Liza Aquino', type: 'Regular', status: 'Active', joined: '2019-11-23' },
-                    { id: 'M-1047', name: 'Mark Villanueva', type: 'Associate', status: 'Awaiting Validation', joined: '2026-04-15' },
-                  ].map((member) => (
+                  {memberDirectory.map((member) => (
                     <TableRow key={member.id} className="hover:bg-slate-50/80 transition-colors border-slate-100">
                       <TableCell className="px-6 py-4 text-sm text-slate-600">{member.id}</TableCell>
                       <TableCell className="px-6 py-4 text-sm font-medium text-slate-900">{member.name}</TableCell>
@@ -210,8 +253,38 @@ export default function BookkeeperDashboard() {
               </Table>
             </CardContent>
           </Card>
+          )}
 
-          {/* Bottom Grid: Awaiting Classification & Form Intake */}
+          {activeTab === 'membershipForms' && (
+            <Card className="mb-8 shadow-sm border-slate-200 rounded-2xl">
+              <CardHeader className="pb-4 pt-6 px-6">
+                <CardTitle className="text-lg font-semibold text-slate-800">Membership form intake</CardTitle>
+                <p className="text-sm text-slate-500 mt-1">Review and process submitted membership applications.</p>
+              </CardHeader>
+              <CardContent className="space-y-4 px-6 pb-6 mt-4">
+                {formIntakeList.map((item, i) => (
+                  <div key={i} className="flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-white shadow-sm hover:border-blue-100 transition-colors">
+                    <div className="flex gap-4">
+                      <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                        <FileText className="w-5 h-5" />
+                      </div>
+                      <div className="flex flex-col justify-center">
+                        <span className="text-md font-semibold text-slate-900">{item.title}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <Badge variant="outline" className={`border-0 font-medium ${item.statusColor}`}>
+                        {item.status}
+                      </Badge>
+                      <Button variant="outline" className="text-sm rounded-full bg-white">View Details</Button>
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
+          {activeTab === 'overview' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
             
             {/* Awaiting Classification */}
@@ -220,11 +293,7 @@ export default function BookkeeperDashboard() {
                 <CardTitle className="text-lg font-semibold text-slate-800">Awaiting classification</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 px-6 pb-6">
-                {[
-                  { name: 'Juan Dela Cruz', id: 'M-1043', date: '2026-04-10' },
-                  { name: 'Pedro Lim', id: 'M-1045', date: '2026-04-12' },
-                  { name: 'Mark Villanueva', id: 'M-1047', date: '2026-04-15' }
-                ].map((item, i) => (
+                {awaitingClassificationList.map((item, i) => (
                   <div key={i} className="flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-white shadow-sm hover:border-blue-100 transition-colors">
                     <div>
                       <h4 className="text-sm font-semibold text-slate-900">{item.name}</h4>
@@ -249,11 +318,7 @@ export default function BookkeeperDashboard() {
                 <CardTitle className="text-lg font-semibold text-slate-800">Membership form intake</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 px-6 pb-6">
-                {[
-                  { title: 'Application Form #A-882', status: 'Awaiting review', statusColor: 'bg-orange-50 text-orange-600' },
-                  { title: 'Application Form #A-881', status: 'Filed', statusColor: 'bg-emerald-50 text-emerald-600' },
-                  { title: 'Application Form #A-880', status: 'Filed', statusColor: 'bg-emerald-50 text-emerald-600' }
-                ].map((item, i) => (
+                {formIntakeList.map((item, i) => (
                   <div key={i} className="flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-white shadow-sm hover:border-blue-100 transition-colors">
                     <span className="text-sm font-medium text-slate-800">{item.title}</span>
                     <Badge variant="outline" className={`border-0 font-medium ${item.statusColor}`}>
@@ -265,6 +330,7 @@ export default function BookkeeperDashboard() {
             </Card>
 
           </div>
+          )}
         </div>
       </main>
     </div>

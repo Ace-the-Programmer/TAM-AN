@@ -88,7 +88,18 @@ export function OnboardingFlow() {
       case "subscription":
         return <StepSubscription onNext={() => goTo("passcode")} />;
       case "passcode":
-        return <StepPasscode onNext={() => navigate({ to: "/dashboard" })} />;
+        return <StepPasscode onNext={() => {
+          const saved = localStorage.getItem('validationQueue');
+          const queue = saved ? JSON.parse(saved) : [];
+          const newApp = {
+            id: Math.random().toString(36).substr(2, 9),
+            name: "Ace Cumbe",
+            detail: "Associate Member Application",
+            time: new Date().toLocaleString('sv').replace('T', ' ').substring(0, 16)
+          };
+          localStorage.setItem('validationQueue', JSON.stringify([newApp, ...queue]));
+          navigate({ to: "/dashboard" });
+        }} />;
     }
   };
 
