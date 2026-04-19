@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   Home,
   Clock,
@@ -47,6 +47,24 @@ export function DashboardHome() {
   const [paidShareCapital, setPaidShareCapital] = useState(0);
   const [savingsBalance, setSavingsBalance] = useState(0);
   const [hasPaidInitialDue, setHasPaidInitialDue] = useState(false);
+  const [applicationStatus, setApplicationStatus] = useState(() => localStorage.getItem("applicationStatus") || "awaiting");
+
+  React.useEffect(() => {
+    // Reset on reload for presentation/defense purposes
+    localStorage.removeItem('applicationStatus');
+    setApplicationStatus('awaiting');
+
+    const handleStorageChange = () => {
+      const saved = localStorage.getItem('applicationStatus');
+      if (saved) setApplicationStatus(saved);
+    };
+    window.addEventListener('storage', handleStorageChange);
+    const interval = setInterval(handleStorageChange, 1000);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
+  }, []);
 
   // Mocking the data chosen during Onboarding Step Subscription
   const pendingSharesValue = 3; 
@@ -114,9 +132,9 @@ export function DashboardHome() {
         {activeTab !== "profile" && (
           <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-card shrink-0">
             <div>
-              <p className="text-sm text-muted-foreground">Good day, Hello</p>
+              <p className="text-sm text-muted-foreground">Good day,</p>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold text-foreground">Member</h1>
+                <h1 className="text-lg font-bold text-foreground">Ace Cumbe</h1>
                 <Badge className="bg-brand-light text-brand border-0 text-[10px] font-semibold px-2 py-0.5">
                   Associate Member
                 </Badge>
@@ -147,10 +165,20 @@ export function DashboardHome() {
 
                 <div>
                   <h2 className="mb-1 text-2xl font-bold tracking-tight">
-                    {paidShareCapital >= 5000 ? "Pending Bookkeeper Classification" : "Awaiting Approval"}
+                    {applicationStatus === "approved" 
+                      ? "Application Approved"
+                      : applicationStatus === "rejected"
+                      ? "Application Rejected"
+                      : paidShareCapital >= 5000 
+                      ? "Pending Bookkeeper Classification" 
+                      : "Awaiting Approval"}
                   </h2>
                   <p className="text-sm opacity-90">
-                    {paidShareCapital >= 5000
+                    {applicationStatus === "approved"
+                      ? "Congratulations! Your membership has been approved by the Loan Officer."
+                      : applicationStatus === "rejected"
+                      ? "Your application was rejected. Please contact support."
+                      : paidShareCapital >= 5000
                       ? "You have paid the minimum share capital. Your account is being verified for Regular Membership."
                       : "Your application is with the Bookkeeper for classification."}
                   </p>
