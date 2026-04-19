@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 
 interface Props {
-  onNext: () => void;
+  onLogin: () => void;
+  onSignUp: () => void;
 }
 
-export function StepWelcome({ onNext }: Props) {
+export function StepWelcome({ onLogin, onSignUp }: Props) {
   return (
     <div className="flex flex-col items-center justify-center h-full gap-8">
       <div className="flex flex-col items-center gap-5">
@@ -13,9 +14,14 @@ export function StepWelcome({ onNext }: Props) {
         </p>
       </div>
 
-      <Button variant="brand" size="xl" className="w-full" onClick={onNext}>
-        Log in or sign up
-      </Button>
+      <div className="w-full flex flex-col gap-3 mt-4">
+        <Button variant="brand" size="xl" className="w-full rounded-full" onClick={onLogin}>
+          Log in to your account
+        </Button>
+        <Button variant="outline" size="xl" className="w-full rounded-full" onClick={onSignUp}>
+          Create an Account
+        </Button>
+      </div>
     </div>
   );
 }
