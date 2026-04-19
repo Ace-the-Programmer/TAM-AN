@@ -11,7 +11,10 @@ import {
   Bell, 
   Menu,
   X,
-  ChevronDown
+  ChevronDown,
+  CheckCircle2,
+  XCircle,
+  ShieldAlert
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,10 +25,13 @@ export default function BookkeeperDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [hasApprovedApp, setHasApprovedApp] = useState(false);
+  const [paidShareCapital, setPaidShareCapital] = useState(() => Number(localStorage.getItem('paidShareCapital') || '0'));
 
   useEffect(() => {
     const checkStatus = () => {
       setHasApprovedApp(localStorage.getItem('applicationStatus') === 'approved');
+      const paid = localStorage.getItem('paidShareCapital');
+      if (paid) setPaidShareCapital(Number(paid));
     };
     checkStatus();
     window.addEventListener('storage', checkStatus);
@@ -41,21 +47,24 @@ export default function BookkeeperDashboard() {
   let memberDirectory: any[] = [];
   if (hasApprovedApp) {
     memberDirectory = [
-      { id: 'M-1048', name: 'Ace Cumbe', type: 'Associate', status: 'Pending Bookkeeper', joined: todayDate }
+      { id: 'M-1048', name: 'Ace Cumbe', type: 'Associate', status: 'Approved by Loan Officer', joined: todayDate },
+      { id: 'M-1049', name: 'Doctor Chopper', type: 'Associate', status: 'Approved by Loan Officer', joined: todayDate }
     ];
   }
 
   let awaitingClassificationList: any[] = [];
   if (hasApprovedApp) {
     awaitingClassificationList = [
-      { name: 'Ace Cumbe', id: 'M-1048', date: todayDate }
+      { name: 'Ace Cumbe', id: 'M-1048', date: todayDate },
+      { name: 'Doctor Chopper', id: 'M-1049', date: todayDate }
     ];
   }
 
   let formIntakeList: any[] = [];
   if (hasApprovedApp) {
     formIntakeList = [
-      { title: 'Application Form - Ace Cumbe', status: 'Awaiting review', statusColor: 'bg-orange-50 text-orange-600' }
+      { title: 'Application Form - Ace Cumbe', status: 'Approved by Loan Officer', statusColor: 'bg-emerald-50 text-emerald-600' },
+      { title: 'Application Form - Doctor Chopper', status: 'Approved by Loan Officer', statusColor: 'bg-emerald-50 text-emerald-600' }
     ];
   }
 
@@ -90,10 +99,10 @@ export default function BookkeeperDashboard() {
             <Users className="w-5 h-5" />
             Manage Members
           </button>
-          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
+          <button onClick={() => setActiveTab('classifyMembers')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'classifyMembers' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
             <UserCheck className="w-5 h-5" />
             Classify Members
-          </a>
+          </button>
           <button onClick={() => setActiveTab('membershipForms')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'membershipForms' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
             <FileText className="w-5 h-5" />
             Membership Forms
@@ -144,11 +153,13 @@ export default function BookkeeperDashboard() {
             <h1 className="text-3xl font-semibold text-slate-900">
               {activeTab === 'overview' ? 'Bookkeeper Overview' : 
                activeTab === 'manageMembers' ? 'Manage Members' : 
+               activeTab === 'classifyMembers' ? 'Classify Members' : 
                'Membership Forms'}
             </h1>
             <p className="text-slate-500 mt-1">
               {activeTab === 'overview' ? 'Membership records & classification overview' : 
                activeTab === 'manageMembers' ? 'Directory of all active and pending members' : 
+               activeTab === 'classifyMembers' ? 'Verify requirements and promote associate members' : 
                'Intake of new membership forms and KYC data'}
             </p>
           </div>
@@ -238,7 +249,7 @@ export default function BookkeeperDashboard() {
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         <Badge variant="outline" className={`border-0 font-medium ${
-                          member.status === 'Active' ? 'bg-emerald-50 text-emerald-600' : 'bg-orange-50 text-orange-600'
+                          (member.status === 'Active' || member.status === 'Approved by Loan Officer') ? 'bg-emerald-50 text-emerald-600' : 'bg-orange-50 text-orange-600'
                         }`}>
                           {member.status}
                         </Badge>
@@ -303,8 +314,8 @@ export default function BookkeeperDashboard() {
                       <Badge variant="secondary" className="bg-slate-100 text-slate-600 font-normal hover:bg-slate-200">
                         Associate
                       </Badge>
-                      <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full text-sm px-4 shadow-sm">
-                        Promote to Regular
+                      <Button onClick={() => setActiveTab('classifyMembers')} className="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-medium rounded-full text-sm px-4 shadow-sm">
+                        Review Details
                       </Button>
                     </div>
                   </div>
@@ -331,6 +342,115 @@ export default function BookkeeperDashboard() {
 
           </div>
           )}
+
+          {activeTab === 'classifyMembers' && (
+            <div className="space-y-6">
+              {!hasApprovedApp ? (
+                <Card className="shadow-sm border-slate-200 rounded-2xl p-12 text-center">
+                  <UserCheck className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+                  <h3 className="text-lg font-medium text-slate-700">No applicants pending</h3>
+                  <p className="text-slate-500 mt-1">There are no approved associate members ready for classification.</p>
+                </Card>
+              ) : (
+                <div className="space-y-8 mb-8">
+                  {[
+                    { id: 'M-1048', name: 'Ace Cumbe', pmesWatched: true, paid: paidShareCapital >= 5000 },
+                    { id: 'M-1049', name: 'Doctor Chopper', pmesWatched: false, paid: true }
+                  ].map(m => (
+                    <Card key={m.id} className="shadow-sm border-slate-200 rounded-2xl overflow-hidden">
+                      <CardHeader className="bg-slate-50/50 border-b border-slate-100 px-6 py-5 flex flex-row items-center justify-between">
+                        <div>
+                          <CardTitle className="text-xl font-bold text-slate-800">{m.name}</CardTitle>
+                          <p className="text-sm text-slate-500 mt-1">ID: {m.id} • Associate Member</p>
+                        </div>
+                        <Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-0 font-medium px-3 py-1">Approved by Loan Officer</Badge>
+                      </CardHeader>
+                      <CardContent className="p-6">
+                        <h4 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">Classification Requirements Checklist</h4>
+                        <div className="space-y-3 mb-8">
+                          <div className={`flex items-center justify-between p-4 rounded-xl border ${m.paid ? 'border-emerald-100 bg-emerald-50/50' : 'border-orange-100 bg-orange-50/30'}`}>
+                            <div className="flex items-center gap-3">
+                              {m.paid ? <CheckCircle2 className="w-5 h-5 text-emerald-500" /> : <XCircle className="w-5 h-5 text-orange-500" />}
+                              <span className="font-medium text-slate-800">Initial Share Capital (₱5,000.00)</span>
+                            </div>
+                            <Badge className={m.paid ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-100 border-0 shadow-none' : 'bg-orange-100 text-orange-700 hover:bg-orange-100 border-0 shadow-none font-medium'}>
+                              {m.paid ? 'Paid' : 'Pending'}
+                            </Badge>
+                          </div>
+                          
+                          <div className="flex items-center justify-between p-4 rounded-xl border border-emerald-100 bg-emerald-50/50">
+                            <div className="flex items-center gap-3">
+                              <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                              <span className="font-medium text-slate-800">Government ID & KYC Verification</span>
+                            </div>
+                            <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 border-0 shadow-none">Verified</Badge>
+                          </div>
+
+                          {m.pmesWatched ? (
+                            <div className="flex items-center justify-between p-4 rounded-xl border border-emerald-100 bg-emerald-50/50">
+                              <div className="flex items-center gap-3">
+                                <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                                <span className="font-medium text-slate-800">Pre-Membership Education Seminar (PMES)</span>
+                              </div>
+                              <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 border-0 shadow-none">Watched</Badge>
+                            </div>
+                          ) : (
+                            <div className="flex items-center justify-between p-4 rounded-xl border border-orange-100 bg-orange-50/30">
+                              <div className="flex items-center gap-3">
+                                <XCircle className="w-5 h-5 text-orange-500" />
+                                <span className="font-medium text-slate-800">Pre-Membership Education Seminar (PMES)</span>
+                              </div>
+                              <Badge variant="outline" className="bg-orange-100 text-orange-700 hover:bg-orange-100 border-0 shadow-none font-medium">Not Watched</Badge>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pt-6 border-t border-slate-100 gap-4">
+                          {m.pmesWatched && m.paid ? (
+                            <>
+                              <div className="max-w-md">
+                                <p className="text-sm text-emerald-600 font-medium flex items-center gap-2 mb-1">
+                                  <CheckCircle2 className="w-4 h-4" />
+                                  Ready for promotion
+                                </p>
+                                <p className="text-xs text-slate-500 leading-relaxed">This member has successfully completed all necessary statutory requirements and is ready.</p>
+                              </div>
+                              <Button 
+                                onClick={() => {
+                                  if (m.name === 'Ace Cumbe') {
+                                    localStorage.setItem('memberClassification', 'Regular');
+                                    window.dispatchEvent(new Event('storage'));
+                                    alert('Successfully promoted Ace Cumbe to Regular Member!');
+                                  }
+                                }}
+                                className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-8 py-6 font-medium shadow-sm whitespace-nowrap"
+                              >
+                                Promote to Regular
+                              </Button>
+                            </>
+                          ) : (
+                            <>
+                              <div className="max-w-md">
+                                <p className="text-sm text-red-500 font-medium flex items-center gap-2 mb-1">
+                                  <ShieldAlert className="w-4 h-4" />
+                                  Cannot promote member
+                                </p>
+                                <p className="text-xs text-slate-500 leading-relaxed">The associate member must complete the PMES orientation video requirement before they can be officially classified as a Regular Member.</p>
+                              </div>
+                              <Button disabled className="bg-slate-200 hover:bg-slate-200 text-slate-400 opacity-80 cursor-not-allowed rounded-full px-8 py-6 font-medium shadow-none whitespace-nowrap">
+                                Promote to Regular
+                              </Button>
+                            </>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
         </div>
       </main>
     </div>

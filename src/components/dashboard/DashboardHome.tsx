@@ -44,19 +44,34 @@ export function DashboardHome() {
   const [showLoanError, setShowLoanError] = useState(false);
   const [showPaymentFlow, setShowPaymentFlow] = useState(false);
   const [showSavingsFlow, setShowSavingsFlow] = useState(false);
-  const [paidShareCapital, setPaidShareCapital] = useState(0);
+  const [paidShareCapital, setPaidShareCapital] = useState(() => Number(localStorage.getItem('paidShareCapital') || '0'));
   const [savingsBalance, setSavingsBalance] = useState(0);
-  const [hasPaidInitialDue, setHasPaidInitialDue] = useState(false);
+  const [hasPaidInitialDue, setHasPaidInitialDue] = useState(() => localStorage.getItem('paidShareCapital') ? true : false);
   const [applicationStatus, setApplicationStatus] = useState(() => localStorage.getItem("applicationStatus") || "awaiting");
+  const [memberClassification, setMemberClassification] = useState(() => localStorage.getItem('memberClassification') || "Associate");
 
   React.useEffect(() => {
     // Reset on reload for presentation/defense purposes
     localStorage.removeItem('applicationStatus');
+    localStorage.removeItem('paidShareCapital');
+    localStorage.removeItem('memberClassification');
     setApplicationStatus('awaiting');
+    setPaidShareCapital(0);
+    setHasPaidInitialDue(false);
+    setMemberClassification("Associate");
 
     const handleStorageChange = () => {
       const saved = localStorage.getItem('applicationStatus');
       if (saved) setApplicationStatus(saved);
+      const paid = localStorage.getItem('paidShareCapital');
+      if (paid) {
+        setPaidShareCapital(Number(paid));
+        setHasPaidInitialDue(true);
+      }
+      const classification = localStorage.getItem('memberClassification');
+      if (classification) {
+        setMemberClassification(classification);
+      }
     };
     window.addEventListener('storage', handleStorageChange);
     const interval = setInterval(handleStorageChange, 1000);
@@ -85,7 +100,9 @@ export function DashboardHome() {
         defaultShares={pendingSharesValue}
         onBack={() => setShowPaymentFlow(false)} 
         onSuccess={(amount) => {
-          setPaidShareCapital(prev => prev + amount);
+          localStorage.setItem('paidShareCapital', '5000');
+          window.dispatchEvent(new Event('storage'));
+          setPaidShareCapital(5000);
           setHasPaidInitialDue(true);
           setShowPaymentFlow(false);
         }}
@@ -139,8 +156,8 @@ export function DashboardHome() {
               <p className="text-sm text-muted-foreground">Good day,</p>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold text-foreground">Ace Cumbe</h1>
-                <Badge className="bg-brand-light text-brand border-0 text-[10px] font-semibold px-2 py-0.5">
-                  Associate Member
+                <Badge className={`${memberClassification === 'Regular' ? 'bg-emerald-100 text-emerald-700' : 'bg-brand-light text-brand'} border-0 text-[10px] font-semibold px-2 py-0.5`}>
+                  {memberClassification === 'Regular' ? 'Regular Member' : 'Associate Member'}
                 </Badge>
               </div>
             </div>
@@ -169,7 +186,9 @@ export function DashboardHome() {
 
                 <div>
                   <h2 className="mb-1 text-2xl font-bold tracking-tight">
-                    {applicationStatus === "approved" 
+                    {memberClassification === "Regular" 
+                      ? "Welcome to TAM-AN BMPC!"
+                      : applicationStatus === "approved" 
                       ? "Application Approved"
                       : applicationStatus === "rejected"
                       ? "Application Rejected"
@@ -178,8 +197,10 @@ export function DashboardHome() {
                       : "Awaiting Approval"}
                   </h2>
                   <p className="text-sm opacity-90">
-                    {applicationStatus === "approved"
-                      ? "Congratulations! Your membership has been approved by the Loan Officer."
+                    {memberClassification === "Regular"
+                      ? "Congratulations! You have been officially classified as a Regular Member."
+                      : applicationStatus === "approved"
+                      ? "Your application form is now approved, waiting for bookkeeper to classify you as a regular member."
                       : applicationStatus === "rejected"
                       ? "Your application was rejected. Please contact support."
                       : paidShareCapital >= 5000
@@ -235,6 +256,7 @@ export function DashboardHome() {
 
             {/* Savings + credit: side by side on large screens */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
               {/* Savings Deposit Card */}
               <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-5">
                 <div>
