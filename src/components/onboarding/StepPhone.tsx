@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 interface Props {
   onNext: (phone: string) => void;
@@ -8,6 +9,19 @@ interface Props {
 
 export function StepPhone({ onNext }: Props) {
   const [phone, setPhone] = useState("");
+
+  const handleNext = () => {
+    const savedUsers = localStorage.getItem("taman_users");
+    if (savedUsers) {
+      const users = JSON.parse(savedUsers);
+      const exists = users.find((u: any) => u.phone === phone);
+      if (exists) {
+        toast.error("Account already exists with this mobile number. Please log in.");
+        return;
+      }
+    }
+    onNext(phone);
+  };
 
   return (
     <div className="flex flex-col h-full">
@@ -48,7 +62,7 @@ export function StepPhone({ onNext }: Props) {
           variant="brand"
           size="xl"
           className="w-full"
-          onClick={() => onNext(phone)}
+          onClick={handleNext}
           disabled={phone.length < 10}
         >
           Continue

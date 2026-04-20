@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
 interface Props {
-  onNext: () => void;
+  onNext: (passcode: string) => void;
 }
 
 export function StepPasscode({ onNext }: Props) {
@@ -65,7 +65,7 @@ export function StepPasscode({ onNext }: Props) {
         size="xl"
         className="w-full max-w-xs"
         disabled={code.length < 4}
-        onClick={onNext}
+        onClick={() => onNext(code)}
       >
         Continue
       </Button>

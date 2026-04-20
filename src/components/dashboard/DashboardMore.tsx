@@ -5,6 +5,7 @@ export function DashboardMore() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    localStorage.removeItem("taman_current_user");
     navigate({ to: "/", replace: true });
   };
   const securityItems = [

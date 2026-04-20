@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, ArrowUpRight, ArrowDownLeft } from "lucide-react";
 
 type TabType = "All" | "Payments" | "Loans" | "Fees";
@@ -14,54 +14,26 @@ interface Transaction {
   isInflow: boolean;
 }
 
-const TRANSACTIONS: Transaction[] = [
-  {
-    id: "1",
-    type: "payment",
-    title: "Loan Payment — March",
-    ref: "TXN-20260315",
-    date: "Mar 15, 2026 • 10:24 AM",
-    amount: "-₱1,500.00",
-    status: "Completed",
-    isInflow: false,
-  },
-  {
-    id: "2",
-    type: "loan",
-    title: "Loan Disbursed",
-    ref: "LN-2026-0042",
-    date: "Feb 02, 2026 • 02:11 PM",
-    amount: "+₱15,000.00",
-    status: "Completed",
-    isInflow: true,
-  },
-  {
-    id: "3",
-    type: "fee",
-    title: "Membership Fee",
-    ref: "MF-2026-0118",
-    date: "Jan 18, 2026 • 09:02 AM",
-    amount: "-₱200.00",
-    status: "Completed",
-    isInflow: false,
-  },
-  {
-    id: "4",
-    type: "fee",
-    title: "Initial Share Capital",
-    ref: "SC-2026-0118",
-    date: "Jan 18, 2026 • 09:02 AM",
-    amount: "-₱5,000.00",
-    status: "Completed",
-    isInflow: false,
-  },
-];
+const TRANSACTIONS: Transaction[] = [];
 
 export function DashboardHistory() {
   const [activeTab, setActiveTab] = useState<TabType>("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
 
-  const filteredTransactions = TRANSACTIONS.filter((txn) => {
+  useEffect(() => {
+    const savedUser = localStorage.getItem("taman_current_user");
+    const user = savedUser ? JSON.parse(savedUser) : null;
+    const phone = user?.phone || "unknown";
+
+    const saved = localStorage.getItem("taman_transactions");
+    if (saved) {
+      const allTxns = JSON.parse(saved);
+      setTransactions(allTxns.filter((t: any) => t.userPhone === phone));
+    }
+  }, []);
+
+  const filteredTransactions = transactions.filter((txn) => {
     // Tab filtering
     if (activeTab === "Payments" && txn.type !== "payment") return false;
     if (activeTab === "Loans" && txn.type !== "loan") return false;

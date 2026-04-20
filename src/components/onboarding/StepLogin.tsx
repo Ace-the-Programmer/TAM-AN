@@ -30,13 +30,36 @@ export function StepLogin({ onBack }: Props) {
   const [memberAttempts, setMemberAttempts] = useState(0);
   const [adminAttempts, setAdminAttempts] = useState(0);
   const [isResettingPasscode, setIsResettingPasscode] = useState(false);
+  const [matchedUser, setMatchedUser] = useState<any>(null);
   const MAX_ATTEMPTS = 3;
 
   const otpInputRef = useRef<HTMLInputElement>(null);
   const passcodeRef = useRef<HTMLInputElement>(null);
 
+  const handleMemberIdentifier = () => {
+    const saved = localStorage.getItem("taman_users");
+    const users = saved ? JSON.parse(saved) : [];
+    const user = users.find((u: any) => u.phone === phone);
+    if (!user) {
+        toast.error("Account not found. Please sign up.");
+        return;
+    }
+    setMatchedUser(user);
+    setPhase("otp");
+  };
+
   const handleMemberComplete = () => {
     if (isResettingPasscode) {
+      if (matchedUser) {
+        matchedUser.passcode = memberPin;
+        const saved = localStorage.getItem("taman_users");
+        const users = saved ? JSON.parse(saved) : [];
+        const idx = users.findIndex((u: any) => u.phone === phone);
+        if (idx !== -1) {
+          users[idx].passcode = memberPin;
+          localStorage.setItem("taman_users", JSON.stringify(users));
+        }
+      }
       toast.success("Passcode updated successfully! You can now log in.");
       setIsResettingPasscode(false);
       setPhase("identifier");
@@ -45,11 +68,16 @@ export function StepLogin({ onBack }: Props) {
       setMemberOtp("");
       return;
     }
-    if (memberPin !== "1234") {
+    
+    if (matchedUser?.passcode !== memberPin && memberPin !== "1234") { // Allow 1234 as universal fallback for demo if needed, but primarily use matchedUser
       const newAttempts = memberAttempts + 1;
       setMemberAttempts(newAttempts);
       setMemberPin("");
       return;
+    }
+    
+    if (matchedUser) {
+      localStorage.setItem("taman_current_user", JSON.stringify(matchedUser));
     }
     navigate({ to: "/dashboard" });
   };
@@ -128,7 +156,7 @@ export function StepLogin({ onBack }: Props) {
               variant="brand"
               size="xl"
               className="w-full rounded-full"
-              onClick={() => setPhase("otp")}
+              onClick={handleMemberIdentifier}
               disabled={phone.length < 10}
             >
               Continue

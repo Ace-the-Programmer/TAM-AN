@@ -46,31 +46,61 @@ export function DashboardHome() {
   const [showLoanFlow, setShowLoanFlow] = useState(false);
   const [showPaymentFlow, setShowPaymentFlow] = useState(false);
   const [showSavingsFlow, setShowSavingsFlow] = useState(false);
-  const [paidShareCapital, setPaidShareCapital] = useState(0);
-  const [savingsBalance, setSavingsBalance] = useState(0);
-  const [hasPaidInitialDue, setHasPaidInitialDue] = useState(false);
-  const [applicationStatus, setApplicationStatus] = useState("awaiting");
-  const [memberClassification, setMemberClassification] = useState("Associate");
+  const [isLoading, setIsLoading] = useState(true);
+  const [paidShareCapital, setPaidShareCapital] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
+    return Number(localStorage.getItem(`paidShareCapital_${user.phone}`)) || 0;
+  });
+  const [savingsBalance, setSavingsBalance] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
+    return Number(localStorage.getItem(`savingsBalance_${user.phone}`)) || 0;
+  });
+  const [hasPaidInitialDue, setHasPaidInitialDue] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
+    return localStorage.getItem(`paidShareCapital_${user.phone}`) !== null;
+  });
+  const [applicationStatus, setApplicationStatus] = useState(() => {
+    if (typeof window === "undefined") return "awaiting";
+    const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
+    return localStorage.getItem(`applicationStatus_${user.phone}`) || "awaiting";
+  });
+  const [memberClassification, setMemberClassification] = useState(() => {
+    if (typeof window === "undefined") return "Associate";
+    const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
+    return localStorage.getItem(`memberClassification_${user.phone}`) || "Associate";
+  });
+  const [currentUser, setCurrentUser] = useState<any>(null);
 
   React.useEffect(() => {
-    // Reset on reload for presentation/defense purposes
-    localStorage.removeItem('applicationStatus');
-    localStorage.removeItem('paidShareCapital');
-    localStorage.removeItem('memberClassification');
-    setApplicationStatus('awaiting');
-    setPaidShareCapital(0);
-    setHasPaidInitialDue(false);
-    setMemberClassification("Associate");
+
+    const user = localStorage.getItem('taman_current_user');
+    if (user) {
+      setCurrentUser(JSON.parse(user));
+    }
+
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 800);
 
     const handleStorageChange = () => {
-      const saved = localStorage.getItem('applicationStatus');
+      const userStr = localStorage.getItem('taman_current_user');
+      const user = userStr ? JSON.parse(userStr) : null;
+      if (!user) return;
+      const phone = user.phone;
+
+      const saved = localStorage.getItem(`applicationStatus_${phone}`);
       if (saved) setApplicationStatus(saved);
-      const paid = localStorage.getItem('paidShareCapital');
+      const paid = localStorage.getItem(`paidShareCapital_${phone}`);
       if (paid) {
         setPaidShareCapital(Number(paid));
         setHasPaidInitialDue(true);
       }
-      const classification = localStorage.getItem('memberClassification');
+      const savings = localStorage.getItem(`savingsBalance_${phone}`);
+      if (savings) setSavingsBalance(Number(savings));
+      const classification = localStorage.getItem(`memberClassification_${phone}`);
       if (classification) {
         setMemberClassification(classification);
       }
@@ -80,21 +110,32 @@ export function DashboardHome() {
     return () => {
       window.removeEventListener('storage', handleStorageChange);
       clearInterval(interval);
+      clearTimeout(timer);
     };
   }, []);
 
-  const [pendingSharesValue, setPendingSharesValue] = useState(3);
-
-  React.useEffect(() => {
-    const saved = localStorage.getItem("onboarding_share_payment");
-    if (saved) {
-      setPendingSharesValue(parseInt(saved, 10));
-    }
-  }, []);
+  const [pendingSharesValue, setPendingSharesValue] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
+    return user.initialShares !== undefined ? Number(user.initialShares) : 0;
+  });
   
   const initialFeesAmount = 700;
   const totalDueAmount = initialFeesAmount + (pendingSharesValue * 100);
   const totalProgress = paidShareCapital + savingsBalance;
+
+  const addTransaction = (txn: { type: string; title: string; ref: string; amount: string; isInflow: boolean }) => {
+    const saved = localStorage.getItem("taman_transactions");
+    const transactions = saved ? JSON.parse(saved) : [];
+    const newTxn = {
+      ...txn,
+      id: Math.random().toString(36).substr(2, 9),
+      date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + " • " + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+      status: "Completed",
+      userPhone: currentUser?.phone || "unknown",
+    };
+    localStorage.setItem("taman_transactions", JSON.stringify([newTxn, ...transactions]));
+  };
 
   if (showLoanError) {
     return <LoanErrorState onBack={() => setShowLoanError(false)} />;
@@ -112,14 +153,24 @@ export function DashboardHome() {
   if (showPaymentFlow) {
     return (
       <DashboardMembershipPaymentFlow 
-        defaultShares={pendingSharesValue}
+        defaultShares={hasPaidInitialDue ? 0 : pendingSharesValue}
+        hasPaidInitial={hasPaidInitialDue}
         onBack={() => setShowPaymentFlow(false)} 
         onSuccess={(amount) => {
-          localStorage.setItem('paidShareCapital', '5000');
+          const userPhone = currentUser?.phone || "guest";
+          localStorage.setItem(`paidShareCapital_${userPhone}`, '5000');
+          localStorage.setItem('paidShareCapital', '5000'); // Legacy global sync
           window.dispatchEvent(new Event('storage'));
           setPaidShareCapital(5000);
           setHasPaidInitialDue(true);
           setShowPaymentFlow(false);
+          addTransaction({
+            type: "fee",
+            title: hasPaidInitialDue ? "Share Capital Payment" : "Initial Fees & Share Capital",
+            ref: `MF-${Math.random().toString(36).substr(2, 8).toUpperCase()}`,
+            amount: `-₱${amount.toLocaleString()}`, // Use actual passed amount
+            isInflow: false
+          });
         }}
       />
     );
@@ -130,8 +181,20 @@ export function DashboardHome() {
       <DashboardSavingsDepositFlow 
         onBack={() => setShowSavingsFlow(false)} 
         onSuccess={(amount) => {
-          setSavingsBalance(prev => prev + amount);
+          setSavingsBalance(prev => {
+            const newVal = prev + amount;
+            const userPhone = currentUser?.phone || "guest";
+            localStorage.setItem(`savingsBalance_${userPhone}`, newVal.toString());
+            return newVal;
+          });
           setShowSavingsFlow(false);
+          addTransaction({
+            type: "payment",
+            title: "Savings Deposit",
+            ref: `SD-${Math.random().toString(36).substr(2, 8).toUpperCase()}`,
+            amount: `+₱${amount.toLocaleString()}`,
+            isInflow: true
+          });
         }}
       />
     );
@@ -170,7 +233,9 @@ export function DashboardHome() {
             <div>
               <p className="text-sm text-muted-foreground">Good day,</p>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold text-foreground">Ace Cumbe</h1>
+                <h1 className="text-lg font-bold text-foreground">
+                  {currentUser ? `${currentUser.firstName || "New"} ${currentUser.lastName || "Member"}` : "Guest"}
+                </h1>
                 <Badge className={`${memberClassification === 'Regular' ? 'bg-emerald-100 text-emerald-700' : 'bg-brand-light text-brand'} border-0 text-[10px] font-semibold px-2 py-0.5`}>
                   {memberClassification === 'Regular' ? 'Regular Member' : 'Associate Member'}
                 </Badge>
@@ -188,6 +253,27 @@ export function DashboardHome() {
         {/* Tab content */}
         {activeTab === "home" && (
           <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 sm:space-y-6 p-4 sm:p-6 lg:max-w-6xl lg:p-8 overflow-hidden">
+            {isLoading ? (
+              <div className="space-y-4 sm:space-y-6 animate-pulse">
+                {/* Banner Skeleton */}
+                <div className="w-full h-40 sm:h-48 rounded-2xl bg-muted border border-border"></div>
+                {/* Payment Due Notification Skeleton */}
+                {!hasPaidInitialDue && <div className="w-full h-16 sm:h-20 rounded-xl bg-orange-100/50 border border-orange-200"></div>}
+                {/* Progress Skeleton */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="w-full h-28 sm:h-32 rounded-xl bg-muted border border-border"></div>
+                  <div className="w-full h-28 sm:h-32 rounded-xl bg-muted border border-border"></div>
+                </div>
+                {/* Action Cards Skeleton */}
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-6">
+                  <div className="w-full h-20 sm:h-24 rounded-xl bg-muted border border-border"></div>
+                  <div className="w-full h-20 sm:h-24 rounded-xl bg-muted border border-border"></div>
+                  <div className="w-full h-20 sm:h-24 rounded-xl bg-muted border border-border"></div>
+                  <div className="w-full h-20 sm:h-24 rounded-xl bg-muted border border-border"></div>
+                </div>
+              </div>
+            ) : (
+              <>
             {/* Membership status — same layout as before, full width on web */}
             <div className="relative w-full overflow-hidden rounded-2xl bg-[#4b6bfb] bg-gradient-to-br from-[#4b6bfb] to-[#6b4bfb] p-5 sm:p-8 text-white">
               <div className="absolute right-0 top-0 h-64 w-64 translate-x-1/4 -translate-y-1/2 rounded-full bg-white/10" />
@@ -338,16 +424,16 @@ export function DashboardHome() {
 
             {/* Action Cards */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {/* Pay membership fee */}
+              {/* Pay membership fee or Add share capital */}
               <div 
                 className="border border-border rounded-xl bg-card p-3 sm:p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
                 onClick={() => setShowPaymentFlow(true)}
               >
-                <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand shrink-0">
+                 <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand shrink-0">
                   <QrCode className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-xs sm:text-sm text-foreground">Pay membership fee</h3>
+                  <h3 className="font-bold text-xs sm:text-sm text-foreground">{hasPaidInitialDue ? "Add share capital" : "Pay membership fee"}</h3>
                   <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">via GCash QR</p>
                 </div>
               </div>
@@ -402,8 +488,10 @@ export function DashboardHome() {
             </div>
 
             <DashboardGrowth />
-          </main>
+          </>
         )}
+      </main>
+    )}
 
         {activeTab === "history" && <DashboardHistory />}
         {activeTab === "chat" && <DashboardChat />}
