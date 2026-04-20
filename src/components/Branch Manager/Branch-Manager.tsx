@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import logo from '@/assets/logo.png';
 import { 
   Home, 
@@ -19,7 +19,10 @@ import {
   ChevronDown,
   Percent,
   Server,
-  Smartphone
+  Smartphone,
+  Trash2,
+  Edit,
+  CheckCircle2
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -27,7 +30,21 @@ import { Badge } from "@/components/ui/badge";
 
 export default function BranchManagerDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
+  
+  const [admins, setAdmins] = useState([
+    { id: 1, name: 'Bookkeeper', role: 'Bookkeeper', desc: 'Members & forms', email: 'bookkeeper@gmail.com', status: 'Active' },
+    { id: 2, name: 'Loan Officer', role: 'Loan Officer', desc: 'Validation & limits', email: 'loanofficer@gmail.com', status: 'Active' },
+    { id: 3, name: 'Cashier', role: 'Cashier', desc: 'Disbursements & ledger', email: 'cashier@gmail.com', status: 'Active' },
+    { id: 4, name: 'SAO', role: 'Sales Account Officer', desc: 'Support & payments', email: 'sao@gmail.com', status: 'Active' },
+    { id: 5, name: 'SAO 2', role: 'Sales Account Officer', desc: 'Account for deletion demo', email: 'sao2@gmail.com', status: 'Active' },
+  ]);
 
+  const [selectedAdmin, setSelectedAdmin] = useState<any>(null);
+
+  useEffect(() => {
+    document.title = "Branch Manager - TAM-AN BMPC";
+  }, []);
   return (
     <div className="min-h-screen bg-slate-50 flex font-sans">
       
@@ -51,10 +68,10 @@ export default function BranchManagerDashboard() {
 
         {/* Navigation */}
         <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 bg-blue-100 text-blue-600 rounded-xl font-medium transition-colors">
+          <button onClick={() => setActiveTab('overview')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'overview' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
             <Home className="w-5 h-5" />
             Overview
-          </a>
+          </button>
           <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <BarChart3 className="w-5 h-5" />
             Financial Oversight
@@ -63,10 +80,10 @@ export default function BranchManagerDashboard() {
             <SlidersHorizontal className="w-5 h-5" />
             Credit Configuration
           </a>
-          <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
-            <Key className="w-5 h-5" />
-            RBAC & Permissions
-          </a>
+          <button onClick={() => setActiveTab('rbac')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'rbac' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
+            <Key className="w-5 h-5 shrink-0" />
+            <span className="text-left leading-tight">RBAC &<br />Permissions</span>
+          </button>
           <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <ShieldCheck className="w-5 h-5" />
             Audit & Security
@@ -114,10 +131,16 @@ export default function BranchManagerDashboard() {
         <div className="flex-1 overflow-auto p-8 pt-4">
           
           <div className="mb-8">
-            <h1 className="text-3xl font-semibold text-slate-900">Branch Manager</h1>
-            <p className="text-slate-500 mt-1">Super admin · Solano, Nueva Vizcaya branch</p>
+            <h1 className="text-3xl font-semibold text-slate-900">
+              {activeTab === 'overview' ? 'Branch Manager' : 'RBAC & Permissions'}
+            </h1>
+            <p className="text-slate-500 mt-1">
+              {activeTab === 'overview' ? 'Super admin · Solano, Nueva Vizcaya branch' : 'Manage system administrators and module permissions'}
+            </p>
           </div>
 
+          {activeTab === 'overview' && (
+            <>
           {/* Stats Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <Card className="shadow-sm border-slate-200 rounded-2xl">
@@ -280,20 +303,15 @@ export default function BranchManagerDashboard() {
               </CardHeader>
               <CardContent className="px-6 pb-6">
                 <div className="space-y-0 divide-y divide-slate-100">
-                  {[
-                    { role: 'Bookkeeper', desc: 'Members & forms', count: 3 },
-                    { role: 'Loan Officer', desc: 'Validation & limits', count: 2 },
-                    { role: 'Cashier', desc: 'Disbursements & ledger', count: 4 },
-                    { role: 'Sales Account Officer', desc: 'Support & payments', count: 5 },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between py-4">
+                  {admins.map((item) => (
+                    <div key={item.id} className="flex items-center justify-between py-4">
                       <div>
                         <h4 className="text-sm font-semibold text-slate-900">{item.role}</h4>
                         <p className="text-xs text-slate-500 mt-0.5">{item.desc}</p>
                       </div>
                       <div className="flex items-center gap-6">
-                        <span className="text-sm font-medium text-blue-600">{item.count} active</span>
-                        <button className="text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors">
+                        <span className="text-sm font-medium text-blue-600">Active</span>
+                        <button onClick={() => setActiveTab('rbac')} className="text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors">
                           Manage
                         </button>
                       </div>
@@ -375,6 +393,151 @@ export default function BranchManagerDashboard() {
               </div>
             </CardContent>
           </Card>
+            </>
+          )}
+
+          {activeTab === 'rbac' && (
+            <div className="space-y-6">
+              {!selectedAdmin ? (
+                <Card className="shadow-sm border-slate-200 rounded-2xl">
+                  <CardHeader className="flex flex-row items-center justify-between py-5 px-6 border-b border-transparent">
+                    <CardTitle className="text-lg font-semibold text-slate-800">System Administrators</CardTitle>
+                    <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full text-sm px-4 shadow-sm h-8">
+                      + Add New Admin
+                    </Button>
+                  </CardHeader>
+                  <CardContent className="p-0">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm text-left">
+                        <thead className="text-xs text-slate-500 uppercase bg-slate-50/50 border-y border-slate-100">
+                          <tr>
+                            <th className="px-6 py-4 font-bold tracking-wider">Name</th>
+                            <th className="px-6 py-4 font-bold tracking-wider">Role</th>
+                            <th className="px-6 py-4 font-bold tracking-wider">Status</th>
+                            <th className="px-6 py-4 font-bold tracking-wider text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {admins.map((admin) => (
+                            <tr key={admin.id} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="px-6 py-4">
+                                <p className="font-semibold text-slate-900">{admin.name}</p>
+                                <p className="text-xs text-slate-500">{admin.email}</p>
+                              </td>
+                              <td className="px-6 py-4">
+                                <Badge variant="secondary" className="bg-blue-50 text-blue-600 hover:bg-blue-100 font-medium font-mono text-xs px-2.5 py-0.5 rounded-md">
+                                  {admin.role}
+                                </Badge>
+                              </td>
+                              <td className="px-6 py-4">
+                                <Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-0 font-medium">
+                                  {admin.status}
+                                </Badge>
+                              </td>
+                              <td className="px-6 py-4 text-right space-x-2">
+                                <Button 
+                                  variant="outline" 
+                                  size="sm" 
+                                  className="h-8 rounded-md font-medium text-slate-700 shadow-sm"
+                                  onClick={() => setSelectedAdmin(admin)}
+                                >
+                                  <Edit className="w-3.5 h-3.5 mr-1.5" /> Permissions
+                                </Button>
+                                <Button 
+                                  variant="outline" 
+                                  size="sm" 
+                                  className="h-8 rounded-md text-red-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200 border-slate-200 shadow-sm transition-colors"
+                                  onClick={() => {
+                                    if (window.confirm(`Are you sure you want to remove ${admin.name}?`)) {
+                                      setAdmins(admins.filter(a => a.id !== admin.id));
+                                    }
+                                  }}
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </Button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {admins.length === 0 && (
+                      <div className="p-8 text-center text-slate-500">
+                        No administrators found.
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ) : (
+                <div className="max-w-3xl">
+                  <button 
+                    onClick={() => setSelectedAdmin(null)}
+                    className="flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-6 transition-colors"
+                  >
+                    ← Back to Administrators
+                  </button>
+                  
+                  <Card className="shadow-sm border-slate-200 rounded-2xl overflow-hidden">
+                    <CardHeader className="bg-slate-50/50 border-b border-slate-100 px-6 py-5">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-xl font-bold text-slate-800">{selectedAdmin.name}</CardTitle>
+                          <p className="text-sm text-slate-500 mt-1">{selectedAdmin.email} • {selectedAdmin.role}</p>
+                        </div>
+                        <Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-0 font-medium px-3 py-1">
+                          Active Account
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                      <h4 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">Granular Permissions</h4>
+                      
+                      <div className="space-y-4 mb-8">
+                        {[
+                          { id: 'p1', label: 'View Financial Dashboards', checked: true },
+                          { id: 'p2', label: 'Approve Membership Forms', checked: selectedAdmin.role === 'Loan Officer' },
+                          { id: 'p3', label: 'Set Pre-Approved Limits', checked: selectedAdmin.role === 'Sales Account Officer' || selectedAdmin.role === 'Loan Officer' },
+                          { id: 'p4', label: 'Disburse Funds & Manage Ledger', checked: selectedAdmin.role === 'Cashier' },
+                          { id: 'p5', label: 'Manage Admin Users', checked: false },
+                        ].map((perm) => (
+                          <div key={perm.id} className="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors">
+                            <input 
+                              type="checkbox" 
+                              id={perm.id}
+                              defaultChecked={perm.checked}
+                              className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
+                            />
+                            <label htmlFor={perm.id} className="text-sm font-medium text-slate-700 cursor-pointer flex-1">
+                              {perm.label}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-100">
+                        <Button 
+                          variant="outline" 
+                          onClick={() => setSelectedAdmin(null)}
+                          className="rounded-full px-6 font-medium shadow-sm"
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          onClick={() => {
+                            alert(`Permissions updated for ${selectedAdmin.name}`);
+                            setSelectedAdmin(null);
+                          }}
+                          className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 font-medium shadow-sm flex items-center gap-2"
+                        >
+                          <CheckCircle2 className="w-4 h-4" /> Save Changes
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              )}
+            </div>
+          )}
 
         </div>
       </main>

@@ -21,8 +21,16 @@ import { Badge } from "@/components/ui/badge";
 export default function SalesAccountOfficerDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+
+  React.useEffect(() => {
+    document.title = "Sales Account Officer - TAM-AN BMPC";
+  }, []);
   const [hasRegularMember, setHasRegularMember] = useState(false);
   const [hasGrantedLimit, setHasGrantedLimit] = useState(false);
+
+  const adminEmail = typeof window !== 'undefined' ? localStorage.getItem('adminEmail') : null;
+  const isSAO2 = adminEmail === 'sao2@gmail.com';
+  const headerTitle = isSAO2 ? 'Sales Account Officer 2' : 'Sales Account Officer';
 
   React.useEffect(() => {
     const handleStorageChange = () => {
@@ -65,10 +73,7 @@ export default function SalesAccountOfficerDashboard() {
             <Home className="w-5 h-5" />
             Overview
           </button>
-          <button onClick={() => setActiveTab('preApprovedLimits')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl font-medium transition-colors ${activeTab === 'preApprovedLimits' ? 'bg-blue-100 text-blue-600' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}>
-            <TrendingUp className="w-5 h-5" />
-            Credit Limits
-          </button>
+
           <a href="#" className="w-full flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl font-medium transition-colors">
             <MessageCircle className="w-5 h-5" />
             Chat
@@ -106,7 +111,7 @@ export default function SalesAccountOfficerDashboard() {
             <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
               <UserCircle className="w-5 h-5" />
             </div>
-            <span className="font-medium text-sm text-slate-700">Sales Account Officer</span>
+            <span className="font-medium text-sm text-slate-700">{headerTitle}</span>
             <ChevronDown className="w-4 h-4 text-slate-400" />
           </div>
           </div>
@@ -117,78 +122,14 @@ export default function SalesAccountOfficerDashboard() {
           
           <div className="mb-8">
             <h1 className="text-3xl font-semibold text-slate-900">
-              {activeTab === 'overview' ? 'Sales Account Officer' : 'Pre-approved Credit Limits'}
+              {headerTitle}
             </h1>
             <p className="text-slate-500 mt-1">
-              {activeTab === 'overview' ? 'Real-time support & payment validation' : 'Manage and issue pre-approved loan limits to regular members'}
+              Real-time support & payment validation
             </p>
           </div>
 
-          {activeTab === 'preApprovedLimits' && (
-            <div className="space-y-6 flex-1">
-              {!hasRegularMember ? (
-                <Card className="shadow-sm border-slate-200 rounded-2xl p-12 text-center">
-                  <TrendingUp className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-lg font-medium text-slate-700">No Eligible Members</h3>
-                  <p className="text-slate-500 mt-1">There are no newly classified regular members needing credit limit assignments right now.</p>
-                </Card>
-              ) : (
-                <Card className="shadow-sm border-slate-200 rounded-2xl overflow-hidden mb-8">
-                  <CardHeader className="bg-slate-50/50 border-b border-slate-100 px-6 py-5 flex flex-row items-center justify-between">
-                    <div>
-                      <CardTitle className="text-xl font-bold text-slate-800">Ace Cumbe</CardTitle>
-                      <p className="text-sm text-slate-500 mt-1">ID: M-1048 • Regular Member</p>
-                    </div>
-                    {hasGrantedLimit ? (
-                      <Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-0 font-medium px-3 py-1">Limit Granted</Badge>
-                    ) : (
-                      <Badge variant="outline" className="bg-blue-50 text-blue-600 border-0 font-medium px-3 py-1">Eligible for Review</Badge>
-                    )}
-                  </CardHeader>
-                  <CardContent className="p-6">
-                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                      <div className="flex-1">
-                        <h4 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">Member Financial Profile</h4>
-                        <div className="space-y-3 mb-4">
-                          <div className="flex justify-between items-center text-sm p-3 rounded-lg border border-slate-100">
-                            <span className="text-slate-500 font-medium">Initial Share Capital</span>
-                            <span className="font-semibold text-slate-900">₱5,000.00</span>
-                          </div>
-                          <div className="flex justify-between items-center text-sm p-3 rounded-lg border border-slate-100">
-                            <span className="text-slate-500 font-medium">System Recommendation</span>
-                            <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 border-0 shadow-none">Low Risk (Max ₱50k)</Badge>
-                          </div>
-                        </div>
-                      </div>
 
-                      <div className="w-full md:w-auto p-6 bg-slate-50 rounded-2xl border border-slate-100 min-w-[300px]">
-                        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Issue Credit Limit</p>
-                        <div className="text-4xl font-bold text-slate-900 mb-6">₱50,000</div>
-                        {hasGrantedLimit ? (
-                          <Button disabled className="w-full py-6 bg-emerald-100 text-emerald-700 hover:bg-emerald-100 font-semibold shadow-none rounded-full text-sm">
-                            <CheckCircle2 className="w-4 h-4 mr-2" />
-                            Pre-approved Limit Issued
-                          </Button>
-                        ) : (
-                          <Button 
-                            onClick={() => {
-                              localStorage.setItem('preApprovedLimit', '50000');
-                              window.dispatchEvent(new Event('storage'));
-                              setHasGrantedLimit(true);
-                              alert('Successfully granted pre-approved credit limit!');
-                            }} 
-                            className="w-full py-6 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full text-sm shadow-sm"
-                          >
-                            Grant ₱50k Limit
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-            </div>
-          )}
 
           {activeTab === 'overview' && (
           <div className="space-y-6">

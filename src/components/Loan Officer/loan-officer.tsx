@@ -24,6 +24,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 export default function LoanOfficerDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+
+  useEffect(() => {
+    document.title = "Loan Officer - TAM-AN BMPC";
+  }, []);
   
   const initialQueue = [
     { id: '1', name: 'Ace Cumbe', detail: 'Associate Member Application', time: '2026-04-19 14:30' },

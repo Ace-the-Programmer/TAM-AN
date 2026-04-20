@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import logo from '@/assets/logo.png';
 import { 
   Home, 
@@ -23,6 +23,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
 export default function CashierDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = "Cashier - TAM-AN BMPC";
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 flex font-sans">
