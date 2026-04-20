@@ -24,6 +24,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 export default function BookkeeperDashboard() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+
+  useEffect(() => {
+    document.title = "Bookkeeper - TAM-AN BMPC";
+  }, []);
   const [hasApprovedApp, setHasApprovedApp] = useState(false);
   const [paidShareCapital, setPaidShareCapital] = useState(0);
 

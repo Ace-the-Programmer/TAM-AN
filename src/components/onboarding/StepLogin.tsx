@@ -76,12 +76,14 @@ export function StepLogin({ onBack }: Props) {
       "loanofficer@gmail.com": "/loan-officer",
       "cashier@gmail.com": "/cashier",
       "sao@gmail.com": "/sao",
+      "sao2@gmail.com": "/sao",
       "branchmanager@gmail.com": "/branch-manager",
     };
 
     const targetRoute = adminRoutes[email.toLowerCase()];
 
     if (targetRoute) {
+      localStorage.setItem('adminEmail', email.toLowerCase());
       // @ts-ignore - dynamic route based on mock auth
       navigate({ to: targetRoute });
     } else {
@@ -110,8 +112,8 @@ export function StepLogin({ onBack }: Props) {
                   phone.length > 6
                     ? `${phone.slice(0, 3)}-${phone.slice(3, 6)}-${phone.slice(6)}`
                     : phone.length > 3
-                    ? `${phone.slice(0, 3)}-${phone.slice(3)}`
-                    : phone
+                      ? `${phone.slice(0, 3)}-${phone.slice(3)}`
+                      : phone
                 }
                 onChange={(e) => {
                   let val = e.target.value.replace(/\D/g, '');
@@ -170,8 +172,8 @@ export function StepLogin({ onBack }: Props) {
               {isResettingPasscode ? "Reset your Passcode" : "Verify your mobile number"}
             </h1>
             <p className="text-[14px] text-slate-500 mb-8 text-center px-4">
-              {isResettingPasscode 
-                ? `Enter the reset OTP sent to +63${phone}` 
+              {isResettingPasscode
+                ? `Enter the reset OTP sent to +63${phone}`
                 : `Enter the code from the SMS we've sent to +63${phone}`}
             </p>
 
@@ -333,9 +335,10 @@ export function StepLogin({ onBack }: Props) {
                   "loanofficer@gmail.com",
                   "cashier@gmail.com",
                   "sao@gmail.com",
+                  "sao2@gmail.com",
                   "branchmanager@gmail.com"
                 ];
-                
+
                 if (validEmails.includes(email.toLowerCase())) {
                   setPhase("otp");
                 } else {
