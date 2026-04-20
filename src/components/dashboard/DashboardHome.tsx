@@ -27,6 +27,7 @@ import { DashboardProfile } from "./DashboardProfile";
 import { DashboardGrowth } from "./DashboardGrowth";
 import { DashboardMembershipPaymentFlow } from "./DashboardMembershipPaymentFlow";
 import { DashboardSavingsDepositFlow } from "./DashboardSavingsDepositFlow";
+import { DashboardLoanApplicationFlow } from "./DashboardLoanApplicationFlow";
 import logo from "@/assets/logo.png";
 
 type Tab = "home" | "history" | "chat" | "more" | "profile";
@@ -42,6 +43,7 @@ const navItems: { icon: typeof Home; label: string; tab: Tab }[] = [
 export function DashboardHome() {
   const [activeTab, setActiveTab] = useState<Tab>("home");
   const [showLoanError, setShowLoanError] = useState(false);
+  const [showLoanFlow, setShowLoanFlow] = useState(false);
   const [showPaymentFlow, setShowPaymentFlow] = useState(false);
   const [showSavingsFlow, setShowSavingsFlow] = useState(false);
   const [paidShareCapital, setPaidShareCapital] = useState(0);
@@ -96,6 +98,15 @@ export function DashboardHome() {
 
   if (showLoanError) {
     return <LoanErrorState onBack={() => setShowLoanError(false)} />;
+  }
+
+  if (showLoanFlow) {
+    return (
+      <DashboardLoanApplicationFlow 
+        onBack={() => setShowLoanFlow(false)}
+        onSuccess={() => setShowLoanFlow(false)}
+      />
+    );
   }
 
   if (showPaymentFlow) {
@@ -344,7 +355,13 @@ export function DashboardHome() {
               {/* Apply for loan */}
               <div 
                 className="border border-border rounded-xl bg-card p-3 sm:p-4 flex flex-col items-start gap-3 cursor-pointer hover:bg-accent hover:text-accent-foreground transition-colors"
-                onClick={() => setShowLoanError(true)}
+                onClick={() => {
+                  if (memberClassification === "Regular") {
+                    setShowLoanFlow(true);
+                  } else {
+                    setShowLoanError(true);
+                  }
+                }}
               >
                  <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center text-brand shrink-0">
                   <CreditCard className="w-4 h-4" />
