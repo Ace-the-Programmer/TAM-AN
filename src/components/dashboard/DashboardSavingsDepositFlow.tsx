@@ -79,7 +79,7 @@ export function DashboardSavingsDepositFlow({
             <div className="mt-auto pt-3 sm:pt-4 sm:pt-8 w-full flex justify-center">
               <div className="w-full max-w-lg w-full mx-auto">
                 <Button
-                  disabled={amount <= 0}
+                  disabled={amount === "" || amount <= 0}
                   className="w-full h-12 sm:h-14 rounded-full text-sm sm:text-base font-bold bg-[#16a34a] hover:bg-[#15803d] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-green-500/20"
                   onClick={() => setStep("scan")}
                 >
