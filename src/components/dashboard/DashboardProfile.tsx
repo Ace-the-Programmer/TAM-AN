@@ -1,6 +1,19 @@
 import { Camera, ShieldCheck, CheckCircle2, User, Calendar, Heart, Briefcase, Phone, MapPin, Pencil } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export function DashboardProfile() {
+  const [currentUser, setCurrentUser] = useState<any>(null);
+
+  useEffect(() => {
+    const savedUser = localStorage.getItem('taman_current_user');
+    if (savedUser) {
+      setCurrentUser(JSON.parse(savedUser));
+    }
+  }, []);
+
+  const fullName = currentUser ? `${currentUser.firstName || "New"} ${currentUser.lastName || "Member"}` : "Guest Account";
+  const initials = currentUser ? `${(currentUser.firstName?.[0] || "N").toUpperCase()}${(currentUser.lastName?.[0] || "M").toUpperCase()}` : "G";
+
   return (
     <div className="flex-1 flex flex-col bg-background h-full overflow-y-auto w-full">
       {/* Top Banner */}
@@ -11,14 +24,14 @@ export function DashboardProfile() {
         <div className="flex flex-col items-center -mt-16">
           <div className="relative">
             <div className="w-32 h-32 rounded-full bg-white flex items-center justify-center text-[#3b82f6] font-bold text-4xl shadow-md border-[6px] border-white text-center">
-              JD
+              {initials}
             </div>
             <button className="absolute bottom-1 right-1 w-10 h-10 bg-[#3b82f6] rounded-full border-4 border-white flex items-center justify-center text-white hover:bg-blue-600 transition-colors">
               <Camera className="w-4 h-4" />
             </button>
           </div>
           
-          <h1 className="text-2xl font-bold mt-4">Juan Dela Cruz</h1>
+          <h1 className="text-2xl font-bold mt-4">{fullName}</h1>
           <p className="text-sm text-muted-foreground mt-1 font-medium">Member ID &bull; TBM-2026-00118</p>
           
           <div className="flex items-center gap-3 mt-4">
@@ -52,14 +65,14 @@ export function DashboardProfile() {
         {/* Data Sections */}
         <div className="mt-8 space-y-8">
           <Section title="Personal Information">
-            <InfoRow icon={User} label="Full Name" value="Juan Dela Cruz" />
+            <InfoRow icon={User} label="Full Name" value={fullName} />
             <InfoRow icon={Calendar} label="Date of Birth" value="March 12, 1995" />
             <InfoRow icon={Heart} label="Civil Status" value="Married" />
             <InfoRow icon={Briefcase} label="Occupation" value="Farmer · Self-employed" isLast />
           </Section>
 
           <Section title="Contact Information">
-            <InfoRow icon={Phone} label="Mobile Number" value="+63 917 123 4567" />
+            <InfoRow icon={Phone} label="Mobile Number" value={currentUser?.phone ? `+63 ${currentUser.phone}` : "+63 917 123 4567"} />
             <InfoRow icon={MapPin} label="Home Address" value="Purok 3, Banaue, Ifugao" isLast />
           </Section>
         </div>

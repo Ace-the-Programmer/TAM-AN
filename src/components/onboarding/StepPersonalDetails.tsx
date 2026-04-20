@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,10 +12,17 @@ import {
 import { FormProgressTracker } from "./FormProgressTracker";
 
 interface Props {
-  onNext: () => void;
+  onNext: (details: { firstName: string; lastName: string; [key: string]: any }) => void;
 }
 
 export function StepPersonalDetails({ onNext }: Props) {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+
+  const handleNext = () => {
+    onNext({ firstName, lastName });
+  };
+
   return (
     <div className="flex flex-col h-full">
       <div className="mb-4 sm:mb-6 text-center">
@@ -31,11 +39,23 @@ export function StepPersonalDetails({ onNext }: Props) {
           </div>
           <div>
             <Label htmlFor="lastName">Last Name</Label>
-            <Input id="lastName" placeholder="Enter last name" className="mt-1.5" />
+            <Input 
+              id="lastName" 
+              placeholder="Enter last name" 
+              className="mt-1.5" 
+              value={lastName} 
+              onChange={e => setLastName(e.target.value)} 
+            />
           </div>
           <div>
             <Label htmlFor="firstName">First Name</Label>
-            <Input id="firstName" placeholder="Enter first name" className="mt-1.5" />
+            <Input 
+              id="firstName" 
+              placeholder="Enter first name" 
+              className="mt-1.5"
+              value={firstName}
+              onChange={e => setFirstName(e.target.value)}
+            />
           </div>
           <div>
             <Label htmlFor="middleName">Middle Name</Label>
@@ -110,7 +130,7 @@ export function StepPersonalDetails({ onNext }: Props) {
         </div>
       </div>
 
-      <Button variant="brand" size="xl" className="w-full mt-4" onClick={onNext}>
+      <Button variant="brand" size="xl" className="w-full mt-4" onClick={handleNext}>
         Next
       </Button>
     </div>

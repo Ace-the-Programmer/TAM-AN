@@ -30,6 +30,7 @@ type Step =
 export function OnboardingFlow() {
   const [step, setStep] = useState<Step>("welcome");
   const [phone, setPhone] = useState("");
+  const [draftUser, setDraftUser] = useState<any>({});
   const navigate = useNavigate();
 
   const goTo = useCallback((s: Step) => setStep(s), []);
@@ -47,6 +48,7 @@ export function OnboardingFlow() {
           <StepPhone
             onNext={(p) => {
               setPhone(p);
+              setDraftUser((prev: any) => ({ ...prev, phone: p }));
               goTo("otp");
             }}
           />
@@ -76,7 +78,10 @@ export function OnboardingFlow() {
       case "id-back":
         return <StepIDBack onNext={() => goTo("personal")} />;
       case "personal":
-        return <StepPersonalDetails onNext={() => goTo("address")} />;
+        return <StepPersonalDetails onNext={(details) => {
+          setDraftUser((prev: any) => ({ ...prev, ...details }));
+          goTo("address");
+        }} />;
       case "address":
         return <StepAddress onNext={() => goTo("beneficiaries")} onBack={() => goTo("personal")} />;
       case "beneficiaries":
@@ -86,18 +91,34 @@ export function OnboardingFlow() {
       case "upload":
         return <StepUpload onNext={() => goTo("subscription")} onBack={() => goTo("pmes")} />;
       case "subscription":
-        return <StepSubscription onNext={() => goTo("passcode")} />;
+        return <StepSubscription onNext={(shares) => {
+          setDraftUser((prev: any) => ({ ...prev, initialShares: shares }));
+          goTo("passcode");
+        }} />;
       case "passcode":
-        return <StepPasscode onNext={() => {
-          const saved = localStorage.getItem('validationQueue');
-          const queue = saved ? JSON.parse(saved) : [];
+        return <StepPasscode onNext={(passcode) => {
+          const finalUser = { ...draftUser, passcode };
+          
+          // Save to users array
+          const savedUsers = localStorage.getItem("taman_users");
+          const users = savedUsers ? JSON.parse(savedUsers) : [];
+          users.push(finalUser);
+          localStorage.setItem("taman_users", JSON.stringify(users));
+
+          // Set as current logged in user
+          localStorage.setItem("taman_current_user", JSON.stringify(finalUser));
+
+          // Also keep validationQueue behavior to not break existing admin views
+          const savedApp = localStorage.getItem('validationQueue');
+          const queue = savedApp ? JSON.parse(savedApp) : [];
           const newApp = {
             id: Math.random().toString(36).substr(2, 9),
-            name: "Ace Cumbe",
+            name: `${finalUser.firstName || "New"} ${finalUser.lastName || "Member"}`,
             detail: "Associate Member Application",
             time: new Date().toLocaleString('sv').replace('T', ' ').substring(0, 16)
           };
           localStorage.setItem('validationQueue', JSON.stringify([newApp, ...queue]));
+
           navigate({ to: "/dashboard" });
         }} />;
     }

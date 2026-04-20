@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowLeft } from "lucide-react";
 
 interface Props {
-  onNext: () => void;
+  onNext: (sharePayment: number) => void;
   onBack?: () => void;
 }
 
@@ -170,7 +170,7 @@ export function StepSubscription({ onNext, onBack }: Props) {
             className="w-full h-12 rounded-full text-base font-bold bg-[#4b6bfb] hover:bg-[#3b5beb] text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/20"
             onClick={() => {
               localStorage.setItem("onboarding_share_payment", numSharePayment.toString());
-              onNext();
+              onNext(numSharePayment);
             }}
           >
             Sign Agreement & Continue

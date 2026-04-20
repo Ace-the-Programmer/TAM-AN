@@ -11,20 +11,22 @@ const PRESET_AMOUNTS = [500, 1000, 2000, 3000, 5000, 10000];
 export function DashboardMembershipPaymentFlow({ 
   onBack, 
   onSuccess,
-  defaultShares = 0
+  defaultShares = 0,
+  hasPaidInitial = false
 }: { 
   onBack: () => void, 
   onSuccess: (amount: number) => void,
-  defaultShares?: number
+  defaultShares?: number,
+  hasPaidInitial?: boolean
 }) {
   const [step, setStep] = useState<Step>("amount");
-  const [includeInitialFees, setIncludeInitialFees] = useState(true);
+  const [includeInitialFees, setIncludeInitialFees] = useState(!hasPaidInitial);
   const [sharesToPay, setSharesToPay] = useState<number | "">(defaultShares);
   const [amountError, setAmountError] = useState("");
 
-  const ALREADY_PAID_INITIAL = false; // Mock flag if backend already registered it
+  const ALREADY_PAID_INITIAL = hasPaidInitial;
   const initialFees = 700;
-  const totalPayment = (includeInitialFees ? initialFees : 0) + ((Number(sharesToPay) || 0) * 100);
+  const totalPayment = (includeInitialFees && !hasPaidInitial ? initialFees : 0) + ((Number(sharesToPay) || 0) * 100);
 
   const formattedAmount = new Intl.NumberFormat("en-PH", {
     style: "currency",
@@ -53,6 +55,7 @@ export function DashboardMembershipPaymentFlow({
 
             <div className="space-y-3 sm:space-y-6">
 
+              {!hasPaidInitial && (
               <div 
                 className="border border-border rounded-xl p-3 sm:p-5 bg-card shadow-sm cursor-pointer hover:border-brand/50 transition-colors"
                 onClick={() => setIncludeInitialFees(!includeInitialFees)}
@@ -74,6 +77,7 @@ export function DashboardMembershipPaymentFlow({
                    </div>
                  </div>
               </div>
+              )}
 
               <div className="border border-border rounded-xl p-4 sm:p-5 bg-card space-y-3 sm:space-y-4 shadow-sm">
                  <div>
