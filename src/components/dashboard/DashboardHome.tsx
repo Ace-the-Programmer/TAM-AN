@@ -50,27 +50,32 @@ export function DashboardHome() {
   const [paidShareCapital, setPaidShareCapital] = useState(() => {
     if (typeof window === "undefined") return 0;
     const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
-    return Number(localStorage.getItem(`paidShareCapital_${user.phone}`)) || 0;
+    const phone = user.phone || 'guest';
+    return Number(localStorage.getItem(`paidShareCapital_${phone}`)) || 0;
   });
   const [savingsBalance, setSavingsBalance] = useState(() => {
     if (typeof window === "undefined") return 0;
     const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
-    return Number(localStorage.getItem(`savingsBalance_${user.phone}`)) || 0;
+    const phone = user.phone || 'guest';
+    return Number(localStorage.getItem(`savingsBalance_${phone}`)) || 0;
   });
   const [hasPaidInitialDue, setHasPaidInitialDue] = useState(() => {
     if (typeof window === "undefined") return false;
     const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
-    return localStorage.getItem(`paidShareCapital_${user.phone}`) !== null;
+    const phone = user.phone || 'guest';
+    return localStorage.getItem(`paidShareCapital_${phone}`) !== null;
   });
   const [applicationStatus, setApplicationStatus] = useState(() => {
     if (typeof window === "undefined") return "awaiting";
     const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
-    return localStorage.getItem(`applicationStatus_${user.phone}`) || "awaiting";
+    const phone = user.phone || 'guest';
+    return localStorage.getItem(`applicationStatus_${phone}`) || "awaiting";
   });
   const [memberClassification, setMemberClassification] = useState(() => {
     if (typeof window === "undefined") return "Associate";
     const user = JSON.parse(localStorage.getItem('taman_current_user') || '{}');
-    return localStorage.getItem(`memberClassification_${user.phone}`) || "Associate";
+    const phone = user.phone || 'guest';
+    return localStorage.getItem(`memberClassification_${phone}`) || "Associate";
   });
   const [currentUser, setCurrentUser] = useState<any>(null);
 
@@ -89,7 +94,7 @@ export function DashboardHome() {
       const userStr = localStorage.getItem('taman_current_user');
       const user = userStr ? JSON.parse(userStr) : null;
       if (!user) return;
-      const phone = user.phone;
+      const phone = user.phone || 'guest';
 
       const saved = localStorage.getItem(`applicationStatus_${phone}`);
       if (saved) setApplicationStatus(saved);
@@ -158,10 +163,16 @@ export function DashboardHome() {
         onBack={() => setShowPaymentFlow(false)} 
         onSuccess={(amount) => {
           const userPhone = currentUser?.phone || "guest";
-          localStorage.setItem(`paidShareCapital_${userPhone}`, '5000');
-          localStorage.setItem('paidShareCapital', '5000'); // Legacy global sync
+          const shareCapitalPaid = amount;
+          
+          setPaidShareCapital(prev => {
+            const newTotal = prev + shareCapitalPaid;
+            localStorage.setItem(`paidShareCapital_${userPhone}`, newTotal.toString());
+            localStorage.setItem('paidShareCapital', newTotal.toString()); // Legacy global sync
+            return newTotal;
+          });
+          
           window.dispatchEvent(new Event('storage'));
-          setPaidShareCapital(5000);
           setHasPaidInitialDue(true);
           setShowPaymentFlow(false);
           addTransaction({
